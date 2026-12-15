@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mech2d</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <main class="container">
+      <h1>Kepler</h1>
+
+      <section class="flex-section">
+        <span id="info"> </span>    
+      </section>
+
+      <!------------------ top panel 1 ---------------->
+      <section class="flex-section">
+          <select id="createMode" aria-label="Select" required>
+              <option value="Info">Info</option>
+              <option value="Planet" selected >Planet</option>
+              <option value="Rocket">Rocket</option>
+              <option value="Nebula">Nebula</option>
+          </select>   
+
+          <input id="infoParams" type="text" value="w: 600, h: 600" style="display: none;">
+          <input id="planetParams" type="text" value="m: 1, color: 'red'" style="display: inline;" >
+          <input id="rocketParams" type="text" value="" style="display: none;">
+          <input id="nebulaParams" type="text" value="" style="display: none;">
+
+          <button id="runButton" class="command emoji-font" title="Start-Stop">🕓</button>
+          
+      </section>
+      <!------------------ top panel 2 ---------------->      
+      <section class="flex-section"> 
+          <label> Pretty
+            <input id="prettyModeCb" type="checkbox" title="pretty mode"> 
+          </label>
+          <label> Trace
+            <input id="traceModeCb" type="checkbox" title="trace mode"> 
+          </label> 
+          <div>
+            <button id="clearButton" title="Clear Space" class="emoji-font">C</button>     
+            <button id="helpButton" title="Help" class="emoji-font">❓</button>          
+          </div>
+      </section>
+
+      <!-- ------------------canvases------------------  -->
+      <div class="canvas-frame">
+        <canvas id="canvas2" tabindex="0"></canvas>
+        <canvas id="canvas"></canvas>
+      </div>
+
+    <!-- ------------------bottom panel------------------  -->
+    <section class="flex-cestion">
+        <button id="saveSceneButton" class="scene-btn" title="Save script">✔</button>
+        <input id="sceneName" type="text" class="scene-name" title="Scene name" >
+        <select id="sceneSelect" class="scene-select" ></select>
+        <button id="removeSceneButton" class="scene-btn" title="Delete script">❌</button>
+    </section>
+ 
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
