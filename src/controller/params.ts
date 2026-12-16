@@ -1,15 +1,13 @@
-const infoParams = <HTMLInputElement>(document.getElementById("infoParams"));
-const planetParams = <HTMLInputElement>(document.getElementById("planetParams"));
-
+import {doc} from "../globals.js"
 
 export function getInfoParams()
 {
     try {
         return (new Function("", 
-            `return {${infoParams.value}};`
+            `return {${doc.infoParams.value}};`
         ))();
     } catch {
-        return errMesage("Grammar error", infoParams);
+        return errMesage("Grammar error", doc.infoParams);
     }
 }
 
@@ -17,10 +15,10 @@ export function getPlanetParams()
 {
     try {
         return (new Function("", 
-            `return {${planetParams.value}};`
+            `return {${doc.planetParams.value}};`
         ))();
     } catch {
-        return errMesage("Grammar error", planetParams);
+        return errMesage("Grammar error", doc.planetParams);
     }
 }
 

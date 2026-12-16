@@ -246,29 +246,39 @@ export class Controller
 //         this.view.draw();
 
     }
- 
+    
 
     setPlanetHandlers() 
     {
-        let p0 = new Point(0, 0);   // в p0 - зсув курсора від центра планети
-        let planet: Planet | null = null;
-        let ballVelo: Planet | null = null;
+        // --------------- inner functions ---------------------
+
+        const selectPlanet = (planet: Planet) => {
+            this.space.selectedPlanet = planet;
+            doc.planetParams.value = `m: ${planet.m}, color: '${planet.color}', ` + 
+                    `vx: ${planet.vx.toFixed(2)},  vy: ${planet.vy.toFixed(2)}`;
+        };
+        // ----------------------------------------------------
+
+        let p0 = new Point(0, 0);              // p0 - місце курсору миші
+        let planet: Planet | null = null;      // обрана планета
+        let planetVelo: Planet | null = null;  // планета, чія швидкість обрана
         let isMousePressed = false;
 
         doc.canvas.onmousedown = (e) => {
             isMousePressed = true;
 
             p0 = cursorPoint(e);
-            ballVelo = this.space.planetVeloUnderPoint(p0);
-            if (ballVelo) {
+            let p = new Point(e.offsetX, e.offsetY);
+            planetVelo = this.space.planetVeloUnderPoint(p0);
+            if (planetVelo) {
                 return;
             }
 
             planet = this.space.planetUnderPoint(p0);
-            if (planet != null) {
-                // в p0 вносим зсув курсора від цента планети
+            if (planet) {
+                // в p0 вносим зсув курсора від центра планети
                 p0 = new Point(planet.x - p0.x, planet.y - p0.y);
-                this.space.selectedPlanet = planet;
+                selectPlanet(planet);
             }
             
         };
@@ -282,9 +292,9 @@ export class Controller
             if (!isMousePressed) return;
 
 
-            if (ballVelo) {
-                ballVelo.vx = (p.x - ballVelo.x) / glo.Kvelo;
-                ballVelo.vy = (p.y - ballVelo.y) / glo.Kvelo;
+            if (planetVelo) {
+                planetVelo.vx = (p.x - planetVelo.x) / glo.Kvelo;
+                planetVelo.vy = (p.y - planetVelo.y) / glo.Kvelo;
                 this.view.draw();
                 return;
             }
@@ -300,21 +310,27 @@ export class Controller
         };
 
         doc.canvas.onmouseup = (e) => {
+            // оновлюємо параметри планети
+            if (planet) 
+                selectPlanet(planet);
+            if (planetVelo) 
+                selectPlanet(planetVelo);
 
-            if (!planet && !ballVelo) {
+            if (!planet && !planetVelo) {
                 let p = cursorPoint(e);
                 let r = p0.distTo(p);
-                // create a new ball with params
+                // create a new planet with params
                 if (r > 2) {
                     let ps = getPlanetParams();
                     let newPlanet = new Planet(p0.x, p0.y, 0, 0, ps.m, r, ps.color);
                     this.space.planets.push(newPlanet);
-                    this.space.selectedPlanet = newPlanet;
+                    selectPlanet(newPlanet);
                 }
             }
             this.view.draw();
             isMousePressed = false;
         }
+
     }
 
 

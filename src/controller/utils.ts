@@ -1,8 +1,5 @@
 import { glo, doc } from "../globals.js";
 import { Space } from "../models/Space.js";
-import { Ball } from "../models/Ball.js";
-import { Line } from "../models/Line.js";
-import { Link } from "../models/Link.js";
 import { Point } from "../models/Planet.js";
 
 

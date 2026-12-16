@@ -17,4 +17,8 @@ export const doc =
     
     createModeButton: <HTMLSpanElement>document.getElementById("runButton"), 
     info: <HTMLSpanElement>document.getElementById("info"),
+    // params
+    infoParams: <HTMLInputElement>(document.getElementById("infoParams")),
+    planetParams: <HTMLInputElement>(document.getElementById("planetParams")),
+
 }

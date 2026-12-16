@@ -32,8 +32,9 @@ export class View
         
         for (let p of this.space.planets) {
             ctx.beginPath();
-            // circle
+            ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
             ctx.strokeStyle = p.color;
+            // circle
             ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
             // velo
             const vx = p.x + p.vx * glo.Kvelo;
@@ -41,6 +42,7 @@ export class View
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(vx, vy);
             ctx.fillRect(vx - 1, vy - 1, 2, 2);
+            //
             ctx.stroke();
         }
     }
