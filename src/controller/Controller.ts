@@ -259,7 +259,7 @@ export class Controller
         };
         // ----------------------------------------------------
 
-        let p0 = new Point(0, 0);              // p0 - місце курсору миші
+        let shift = new Point(0, 0);              // p0 - місце курсору миші
         let planet: Planet | null = null;      // обрана планета
         let planetVelo: Planet | null = null;  // планета, чія швидкість обрана
         let isMousePressed = false;
@@ -267,17 +267,17 @@ export class Controller
         doc.canvas.onmousedown = (e) => {
             isMousePressed = true;
 
-            p0 = cursorPoint(e);
-            let p = new Point(e.offsetX, e.offsetY);
-            planetVelo = this.space.planetVeloUnderPoint(p0);
+            const p = new Point(e.offsetX, e.offsetY);
+            planetVelo = this.space.planetVeloUnderPoint(p);
             if (planetVelo) {
                 return;
             }
-
-            planet = this.space.planetUnderPoint(p0);
+            
+            planet = this.space.planetUnderPoint(p);
+            shift = p;
             if (planet) {
                 // в p0 вносим зсув курсора від центра планети
-                p0 = new Point(planet.x - p0.x, planet.y - p0.y);
+                shift = new Point(planet.x - shift.x, planet.y - shift.y);
                 selectPlanet(planet);
             }
             
@@ -299,14 +299,14 @@ export class Controller
                 return;
             }
             if (planet) {
-                planet.x = p.x + p0.x;
-                planet.y = p.y + p0.y;
+                planet.x = p.x + shift.x;
+                planet.y = p.y + shift.y;
                 this.view.draw();
                 return;
             }
             // creating a new ball
             this.view.draw();
-            this.view.drawGrayCircle(p0, p);
+            this.view.drawGrayCircle(shift, p);
         };
 
         doc.canvas.onmouseup = (e) => {
@@ -318,11 +318,11 @@ export class Controller
 
             if (!planet && !planetVelo) {
                 let p = cursorPoint(e);
-                let r = p0.distTo(p);
+                let r = shift.distTo(p);
                 // create a new planet with params
                 if (r > 2) {
                     let ps = getPlanetParams();
-                    let newPlanet = new Planet(p0.x, p0.y, 0, 0, ps.m, r, ps.color);
+                    let newPlanet = new Planet(shift.x, shift.y, 0, 0, ps.m, r, ps.color);
                     this.space.planets.push(newPlanet);
                     selectPlanet(newPlanet);
                 }
