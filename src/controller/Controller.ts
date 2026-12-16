@@ -138,13 +138,13 @@ export class Controller
             this.createMode = CreateMode[key];        
         });       
 
-//         // Pretty mode: Draft-Beauty toggle
-//         document.getElementById("prettyModeCb")!.addEventListener("click", () => {
-//             this.view.prettyMode = this.view.prettyMode === PrettyMode.Draft
-//                 ? PrettyMode.Beauty
-//                 : PrettyMode.Draft;
-//             this.view.draw();
-//         });  
+        // Pretty mode: Draft-Beauty toggle 
+        //
+        document.getElementById("prettyModeCb")!.addEventListener("click", () => {
+            this.view.prettyMode = 1 - this.view.prettyMode;
+            this.view.draw();
+
+        });  
         
 //         // Trace mode: Yes-No toggle
 //         document.getElementById("traceModeCb")!.addEventListener("click", () => {
@@ -250,7 +250,7 @@ export class Controller
 
     setPlanetHandlers() 
     {
-        let p0 = new Point(0, 0);   // в p0 - зсув курсора від цента планети
+        let p0 = new Point(0, 0);   // в p0 - зсув курсора від центра планети
         let planet: Planet | null = null;
         let ballVelo: Planet | null = null;
         let isMousePressed = false;
@@ -276,11 +276,11 @@ export class Controller
         doc.canvas.onmousemove = (e) => {
             let p = cursorPoint(e);
             this._mousePos = p;
+            // change mouse cursor on velo
+            doc.canvas.style.cursor = this.space.planetVeloUnderPoint(p) ? "pointer" : "auto";
 
             if (!isMousePressed) return;
 
-            // change mouse cursor on velo
-            // doc.canvas.style.cursor = this.box.ballVeloUnderPoint(p) ? "pointer" : "auto";
 
             if (ballVelo) {
                 ballVelo.vx = (p.x - ballVelo.x) / glo.Kvelo;
@@ -307,7 +307,7 @@ export class Controller
                 // create a new ball with params
                 if (r > 2) {
                     let ps = getPlanetParams();
-                    let newPlanet = new Planet(p0.x, p0.y, 0, 0, ps.m, r, "red");
+                    let newPlanet = new Planet(p0.x, p0.y, 0, 0, ps.m, r, ps.color);
                     this.space.planets.push(newPlanet);
                     this.space.selectedPlanet = newPlanet;
                 }

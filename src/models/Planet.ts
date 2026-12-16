@@ -29,7 +29,7 @@ export class Planet extends Point  {
         this.vx = vx;
         this.vy = vy;
         this.m = m;
-        this.r = m * 100;
+        this.r = r;
         this.color = color;  
     }
 

@@ -2,12 +2,11 @@ import {glo, doc} from "../globals.js";
 import {Space} from "../models/Space.js";
 import { Planet, Point } from "../models/Planet.js";
 
-
 export enum PrettyMode {Draft, Beauty};
 export enum TraceMode {No, Yes};
 
 export class View 
-{
+{    
 
     private space: Space;
 
@@ -18,21 +17,36 @@ export class View
         this.space = space;
     }
 
-    // constructor(box: Space) {
-    //     this.space = box;
-    //     // modes from index.html
-    //     let el = <HTMLInputElement>document.getElementById("prettyModeCb");
-    //     this.prettyMode = el.checked ? PrettyMode.Beauty : PrettyMode.Draft;
-    //     el = <HTMLInputElement>document.getElementById("traceModeCb");
-    //     this.traceMode = el.checked ? TraceMode.Yes : TraceMode.No;
-    // }
-
-    // clearTrace() {
-    //     const ctx2 = doc.canvas2.getContext("2d")!;
-    //     ctx2.clearRect(0, 0, doc.canvas2.width, doc.canvas2.height);
-    // }
+    clearTrace() {
+        const ctx2 = doc.canvas2.getContext("2d")!;
+        ctx2.clearRect(0, 0, doc.canvas2.width, doc.canvas2.height);
+    }
 
     draw() {
+        if (this.prettyMode == PrettyMode.Beauty) {
+            this.drawPretty();
+            return;
+        }
+        const ctx = doc.canvas.getContext("2d")!;
+        ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
+        
+        for (let p of this.space.planets) {
+            ctx.beginPath();
+            // circle
+            ctx.strokeStyle = p.color;
+            ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
+            // velo
+            const vx = p.x + p.vx * glo.Kvelo;
+            const vy = p.y + p.vy * glo.Kvelo;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(vx, vy);
+            ctx.fillRect(vx - 1, vy - 1, 2, 2);
+            ctx.stroke();
+        }
+    }
+   
+
+    private drawPretty() {
         const ctx = doc.canvas.getContext("2d")!;
         ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
         
@@ -42,11 +56,6 @@ export class View
             ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
             ctx.fill();
         }
-    }
-   
-
-    private drawPretty() {
-        // TODO
     }    
 
     
