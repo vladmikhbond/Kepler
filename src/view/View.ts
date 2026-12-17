@@ -1,6 +1,7 @@
 import {glo, doc, Point} from "../globals.js";
 import {Space} from "../models/Space.js";
 import { Planet } from "../models/Planet.js";
+import { Rocket } from "../models/Rocket.js";
 
 export enum PrettyMode {Draft, Beauty};
 export enum TraceMode {No, Yes};
@@ -23,27 +24,18 @@ export class View
     }
 
     draw() {
-        if (this.prettyMode == PrettyMode.Beauty) {
-            this.drawPretty();
-            return;
-        }
         const ctx = doc.canvas.getContext("2d")!;
         ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
         
         for (let p of this.space.planets) {
-            ctx.beginPath();
-            ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
-            ctx.strokeStyle = p.color;
-            // circle
-            ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
-            // velo
-            const vx = p.x + p.vx * glo.Kvelo;
-            const vy = p.y + p.vy * glo.Kvelo;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(vx, vy);
-            ctx.fillRect(vx - 1, vy - 1, 2, 2);
-            //
-            ctx.stroke();
+            if (p instanceof Rocket) {
+                if (p.visible) {
+                    this.drawRocket(p);
+                }
+            } else {
+                this.drawPlanet(p);
+            }
+            
             // draw trace
             if (this.traceMode === TraceMode.Yes) {
                 const ctx2 = doc.canvas2.getContext("2d")!;
@@ -52,26 +44,40 @@ export class View
             } 
         }
     }
-   
 
-    private drawPretty() {
+    drawPlanet(p: Planet) {
         const ctx = doc.canvas.getContext("2d")!;
-        ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
-        
-        for (let p of this.space.planets) {
-            ctx.beginPath();
-            ctx.fillStyle = p.color;
-            ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
-            ctx.fill();
-            // draw trace
-            if (this.traceMode === TraceMode.Yes) {
-                const ctx2 = doc.canvas2.getContext("2d")!;
-                ctx2.fillStyle = "gray";
-                ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
-            }            
-        }
-    }    
+        ctx.beginPath();
+        ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
+        ctx.strokeStyle = ctx.fillStyle = p.color;
+        // circle
+        ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
 
+        if (this.prettyMode == PrettyMode.Beauty) {
+            ctx.fill();
+        } 
+        else 
+        {
+            // velo
+            const vx = p.x + p.vx * glo.Kvelo;
+            const vy = p.y + p.vy * glo.Kvelo;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(vx, vy);
+            ctx.fillRect(vx - 1, vy - 1, 2, 2);
+            ctx.stroke();
+        }
+    }
+ 
+    drawRocket(p: Rocket) {
+        const ctx = doc.canvas.getContext("2d")!;
+        ctx.beginPath();
+        ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
+        ctx.fillStyle = "black";
+        // circle
+        ctx.arc(p.x - 2, p.y, 2, 0, 2*Math.PI);
+        ctx.fill()
+    }
+   
     
     // -------------------- gray things -------------------
 

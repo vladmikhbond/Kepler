@@ -1,10 +1,12 @@
 import { Planet } from "./Planet.js";
 
+// Тіло без маси
+//
 export class Rocket extends Planet  {
-        mother: Planet
-        startTime: number
+        mother: Planet              // материнська планета 
+        startTime: number           // час старту
         visible: boolean = false
-        v: number
+        v: number                   // скалярна швидкість відносно планети
 
         constructor(v: number, mother: Planet, startTime: number) { 
             super(0, 0, 0, 0, 0, 1, "black"  );      
@@ -16,9 +18,9 @@ export class Rocket extends Planet  {
         start() {
             this.x = this.mother.x
             this.y = this.mother.y
-            let V = Math.hypot(this.mother.x, this.mother.y)
-            this.vx = this.mother.vx + this.v * this.mother.vx / V
-            this.vy = this.mother.vy + this.v * this.mother.vy / V
+            let motherV = Math.hypot(this.mother.vx, this.mother.vy)
+            this.vx = this.mother.vx + this.v * this.mother.vx / motherV
+            this.vy = this.mother.vy + this.v * this.mother.vy / motherV
             this.visible = true
         }
 

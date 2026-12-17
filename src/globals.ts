@@ -2,7 +2,7 @@ export const glo =
 {
 
     INTERVAL: 10,
-    time: 0,      // time in ticks (1 sec = 1000/INTERVAL ticks)
+    time: 0,      // time in ticks 
 
     
     Kvelo: 100,      // for velocity drawing
