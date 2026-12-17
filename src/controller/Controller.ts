@@ -146,15 +146,13 @@ export class Controller
 
         });  
         
-//         // Trace mode: Yes-No toggle
-//         document.getElementById("traceModeCb")!.addEventListener("click", () => {
-//             this.view.traceMode = this.view.traceMode === TraceMode.Yes
-//                 ? TraceMode.No
-//                 : TraceMode.Yes;
-//             if (this.view.traceMode === TraceMode.No) {
-//                 this.view.clearTrace();
-//             }
-//         });
+        // Trace mode: Yes-No toggle
+        document.getElementById("traceModeCb")!.addEventListener("click", () => {
+            this.view.traceMode = 1 - this.view.traceMode;
+            if (this.view.traceMode === TraceMode.No) {
+                this.view.clearTrace();
+            }
+        });
 
         // Кey commands
         doc.canvas.addEventListener("keydown", (e) => {

@@ -44,6 +44,12 @@ export class View
             ctx.fillRect(vx - 1, vy - 1, 2, 2);
             //
             ctx.stroke();
+            // draw trace
+            if (this.traceMode === TraceMode.Yes) {
+                const ctx2 = doc.canvas2.getContext("2d")!;
+                ctx2.fillStyle = "gray";
+                ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
+            } 
         }
     }
    
@@ -57,6 +63,12 @@ export class View
             ctx.fillStyle = p.color;
             ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
             ctx.fill();
+            // draw trace
+            if (this.traceMode === TraceMode.Yes) {
+                const ctx2 = doc.canvas2.getContext("2d")!;
+                ctx2.fillStyle = "gray";
+                ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
+            }            
         }
     }    
 
