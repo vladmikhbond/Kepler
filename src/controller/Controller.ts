@@ -156,22 +156,27 @@ export class Controller
 //             }
 //         });
 
-//         // Кey commands
-//         document.addEventListener("keydown", (e) => {
-//             switch (e.key) {
-//                 // step execution
-//                 case 's': case 'S': case 'і': case 'І':
-//                     this.timeMode = TimeMode.Stop;
-//                     this.step();
-//                     break;
-//                 case 'Delete':
-//                     this.space.deleteSelected(this.createMode);
-//                     this.view.draw();
-//                     break;
-//             }
-//         });
-//     }
+        // Кey commands
+        doc.canvas.addEventListener("keydown", (e) => {
+            switch (e.key) {
+                // step execution
+                case 's': case 'S': case 'і': case 'І':
+                    this.timeMode = TimeMode.Stop;
+                    this.step();
+                    break;
+                case 'Delete':
+                    switch (this.createMode) {
+                        case CreateMode.Planet:
+                            if (this.space.selectedPlanet)
+                                this.space.deletePlanet(this.space.selectedPlanet);
+                            break;
+                    }   
+                    this.view.draw();
+                    break;
+            }
+        });
     }
+
     // повертає серіалізовану модель у вигляді рядку JSON
     getCurrentModelAsJson(): string {
         return "" // sceneToJson(this.space);

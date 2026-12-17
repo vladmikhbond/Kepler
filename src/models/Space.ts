@@ -12,12 +12,6 @@ export class Space {
     selectedPlanet: Planet | null = null;
     
 
-    // deleteSelected(mode: CreateMode) {
-    //     if (mode == CreateMode.Plnet && this.selectedPlanet) {
-    //         this.deletelanet(this.selectedPlanet);
-    //     }
-    // }
-
     constructor(w: number, h: number) {
         this.width = w;
         this.height = h; 
@@ -30,7 +24,7 @@ export class Space {
 
 //#region  Planet Suit
 
-    deletelanet(p: Planet) {
+    deletePlanet(p: Planet) {
         let idx = this.planets.indexOf(p);
         if (idx === -1)
             return;
@@ -39,20 +33,6 @@ export class Space {
             this.selectedPlanet = null; 
         }       
     }
-
-    // clearLostBalls() {
-    //     for (let i = this.balls.length; i >= 0; i--) {
-    //         let b = this.balls[i];
-    //         if (b.x < -b.radius || b.x > this.width + b.radius ||
-    //             b.y < -b.radius || b.y > this.height + b.radius)
-    //             this.balls.splice(i, 1);
-    //     }
-    //     for (let i = this.links.length; i >= 0; i--) {
-    //         let link = this.links[i];
-    //         if (this.balls.indexOf(link.b1) === -1 || this.balls.indexOf(link.b2) === -1)
-    //             this.links.splice(i, 1);
-    //     }
-    // }
 
 
     // find a planet under point
