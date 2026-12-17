@@ -61,17 +61,19 @@ export class Space {
             planet.step(a.x, a.y);
         }
     }
-
+    
+    // Прискорення, яке створюють всі планети, за викл. planet в точці planet
+    //
     accelOf(planet: Planet) {
-        let x = 0, y = 0;
+        let ax = 0, ay = 0;
         for (let other of this.planets) {
             if (other == planet)
                 continue;
             let a = planet.accelFrom(other); 
-            x += a.x;
-            y += a.y;     
+            ax += a.x;
+            ay += a.y;     
         }
-        return {x, y};
+        return {x: ax, y: ay};
     }
 }
 
