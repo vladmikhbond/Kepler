@@ -1,10 +1,8 @@
-import { glo, doc } from "../globals.js";
-import {Planet, Point} from "../models/Planet.js";
+import { glo, doc, Point, takeFocusOff, cursorPoint } from "../globals.js";
+import {Planet} from "../models/Planet.js";
 import { Space } from "../models/Space.js";
-import { PrettyMode, TraceMode, View } from "../view/View.js";
-
+import { TraceMode, View } from "../view/View.js";
 import { getPlanetParams, getInfoParams } from "./params.js";
-import { takeFocusOff, cursorPoint} from "./utils.js";
 
 export enum TimeMode {Stop, Play};
 export enum CreateMode {Info, Planet, Rocket, Nebula};
@@ -95,16 +93,6 @@ export class Controller
 
     addEventHandlers() 
     {
-        // Info params changed
-        document.getElementById("infoParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
-        {   
-            if (e.key == "Enter") {
-                const ps = getInfoParams();
-                this.setModelSize(ps.h, ps.w);
-                takeFocusOff();
-            }      
-        });  
-
         // Start-stop model time
         document.getElementById("runButton")!.addEventListener("click", () => 
         {
@@ -158,7 +146,7 @@ export class Controller
         doc.canvas.addEventListener("keydown", (e) => {
             switch (e.key) {
                 // step execution
-                case 's': case 'S': case 'і': case 'І':
+                case '1':
                     this.timeMode = TimeMode.Stop;
                     this.step();
                     break;
@@ -173,6 +161,36 @@ export class Controller
                     break;
             }
         });
+
+        // Info params keydown
+        document.getElementById("infoParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        {   
+            if (e.key == "Enter") {
+                const ps = getInfoParams();
+                this.setModelSize(ps.h, ps.w);
+                takeFocusOff();
+            }      
+        });  
+
+        // Planet params keydown
+        document.getElementById("planetParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        {   
+            if (e.key == "Enter") {
+                const ps = getPlanetParams();
+                const pl = this.space.selectedPlanet;
+                if (pl) {
+                    pl.m = ps.m ?? pl.m;
+                    pl.color = ps.color ?? pl.color;
+                    pl.vx = ps.vx ?? pl.vx;
+                    pl.vy = ps.vy ?? pl.vy;
+                }
+                takeFocusOff();
+                this.view.draw();
+            }      
+        });  
+
+
+
     }
 
     // повертає серіалізовану модель у вигляді рядку JSON

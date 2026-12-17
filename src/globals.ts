@@ -22,3 +22,29 @@ export const doc =
     planetParams: <HTMLInputElement>(document.getElementById("planetParams")),
 
 }
+
+//
+export class Point {
+    x: number;
+    y: number;
+    
+    constructor(x:number, y:number) {
+        this.x = x;
+        this.y = y;
+    }
+    
+    // Відстань до іншої точки
+    distTo(other: Point) {
+        return Math.hypot(this.x - other.x, this.y - other.y);
+    }
+}
+
+export function cursorPoint(event: MouseEvent): Point {
+    const canvasRect = doc.canvas.getBoundingClientRect();
+    return new Point( event.x - canvasRect.left,  event.y - canvasRect.top)
+}
+ 
+
+export function takeFocusOff() {
+    doc.canvas.focus();
+}

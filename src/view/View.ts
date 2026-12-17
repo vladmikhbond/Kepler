@@ -1,6 +1,6 @@
-import {glo, doc} from "../globals.js";
+import {glo, doc, Point} from "../globals.js";
 import {Space} from "../models/Space.js";
-import { Planet, Point } from "../models/Planet.js";
+import { Planet } from "../models/Planet.js";
 
 export enum PrettyMode {Draft, Beauty};
 export enum TraceMode {No, Yes};

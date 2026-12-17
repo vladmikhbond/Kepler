@@ -1,6 +1,6 @@
-import { glo } from "../globals.js"; 
+import { glo, Point } from "../globals.js"; 
 
-import {Planet, Point} from "./Planet.js";
+import {Planet} from "./Planet.js";
 
 
 export class Space {
@@ -18,7 +18,7 @@ export class Space {
         this.selectedPlanet = null;
     }
 
-//#region  Planet Suit
+    //#region  Planet Suit
 
     deletePlanet(p: Planet) {
         let idx = this.planets.indexOf(p);
@@ -53,7 +53,7 @@ export class Space {
         return null;
     }
 
-//#endregion
+    //#endregion
        
     step() {
         for (let planet of this.planets) {

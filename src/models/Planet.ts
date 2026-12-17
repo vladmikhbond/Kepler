@@ -1,18 +1,7 @@
-export class Point {
-    x: number;
-    y: number;
-    
-    constructor(x:number, y:number) {
-        this.x = x;
-        this.y = y;
-    }
-    
-    // Відстань до іншої точки
-    distTo(other: Point) {
-        return Math.hypot(this.x - other.x, this.y - other.y);
-    }
-}
+import {Point} from "../globals.js"
 
+// Тіло помітної маси
+//
 export class Planet extends Point  {
     static G = 1
 
