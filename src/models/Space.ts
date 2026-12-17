@@ -4,8 +4,6 @@ import {Planet, Point} from "./Planet.js";
 
 
 export class Space {
-    height = 0;
-    width = 0;
     planets: Planet[] = [];
 
 
@@ -13,8 +11,6 @@ export class Space {
     
 
     constructor(w: number, h: number) {
-        this.width = w;
-        this.height = h; 
     }
 
     clear() {

@@ -342,9 +342,6 @@ export class Controller
     setModelSize(h: number, w: number) {
         document.documentElement.style.setProperty('--canvas-width', w+'px');
         document.documentElement.style.setProperty('--canvas-height', h+'px');
-        // document.getElementById("savedSceneText")!.style.width = (w - 125)+'px'; 
-        this.space.width = w;
-        this.space.height = h;
         doc.canvas.height = h;
         doc.canvas.width = w;
         doc.canvas2.height = h;
