@@ -12,16 +12,16 @@ export class Rocket extends Planet  {
             super(0, 0, 0, 0, 0, 1, "black"  );      
             this.mother = mother;
             this.startTime = startTime;
-            this.v = v
+            this.v = v;
         }
 
         start() {
-            this.x = this.mother.x
-            this.y = this.mother.y
-            let motherV = Math.hypot(this.mother.vx, this.mother.vy)
-            this.vx = this.mother.vx + this.v * this.mother.vx / motherV
-            this.vy = this.mother.vy + this.v * this.mother.vy / motherV
-            this.visible = true
+            this.x = this.mother.x;
+            this.y = this.mother.y;
+            let motherV = Math.hypot(this.mother.vx, this.mother.vy);
+            this.vx = this.mother.vx + this.v * this.mother.vx / motherV;
+            this.vy = this.mother.vy + this.v * this.mother.vy / motherV;
+            this.visible = true;
         }
 
 }

@@ -6,34 +6,41 @@ import { Rocket } from "./Rocket.js";
 
 export class Space {
     planets: Planet[] = [];
-
+    rockets: Rocket[] = [];
 
     selectedPlanet: Planet | null = null;
+    selectedRocket: Rocket | null = null;
     
-
-    constructor(w: number, h: number) {
-    }
+    // constructor() {
+    //     this.clear()
+    // }
 
     clear() {
         this.planets = [];
         this.selectedPlanet = null;
+        this.rockets = [];
+        this.selectedRocket = null;
     }
 
     //#region for Planet 
+ 
+    addPlanet(planet: Planet) {
+        this.planets.push(planet);
+        this.selectedPlanet = planet;            
+    } 
 
     deletePlanet(p: Planet) {
         let idx = this.planets.indexOf(p);
-        if (idx === -1)
-            return;
-        this.planets.splice(idx, 1);
-        if (this.selectedPlanet === p) {
-            this.selectedPlanet = null; 
-        }       
+        if (idx != -1) {
+            this.planets.splice(idx, 1);
+            if (this.selectedPlanet === p)
+                this.selectedPlanet = null; 
+        }
     }
 
-
-    // find a planet under point
-    planetUnderPoint(p: Point) {
+    // Find a planet at a point
+    //
+    planetAtPoint(p: Point) {
         for (let planet of this.planets) {
             let dist = planet.distTo(p);
             if (dist < Math.max(5, planet.r) ) {
@@ -43,8 +50,9 @@ export class Space {
         return null;
     }
 
-    // find a ball which velocity is under a point
-    planetVeloUnderPoint(p: Point) {
+    // Find a planet which velocity is at a point
+    //
+    planetVeloAtPoint(p: Point) {
         for (let planet of this.planets) {
             const q = new Point(planet.x + planet.vx * glo.Kvelo, planet.y + planet.vy * glo.Kvelo)
             if (q.distTo(p) <= 3) {
@@ -54,44 +62,57 @@ export class Space {
         return null;
     }
 
-    // Прискорення, яке створюють в точці p всі планети, за викл. однієї 
-    //
-    accelAtPoint(p: Point, exPlanet: Planet) {
-        let ax = 0, ay = 0;
-        for (let other of this.planets) {
-            if (other == exPlanet || ! other.m )
-                continue; 
-            let dist = p.distTo(other);
-            ax += Planet.G * other.m * (other.x - p.x) / dist**3;
-            ay += Planet.G * other.m * (other.y - p.y) / dist**3;     
-        }
-        return {x: ax, y: ay};
+    //#endregion Planet
+    
+    //#region Rocket
+
+    addRocket(rocket: Rocket) {
+        this.rockets.push(rocket);
+        this.selectedRocket = rocket;
     }
-
-
-
-    //#endregion
-       
-    //#region for Rocket
-
-    //#endregion
-       
+    deleteRocket(p: Rocket) {
+        let idx = this.rockets.indexOf(p);
+        if (idx != -1) {
+        this.rockets.splice(idx, 1);
+            if (this.selectedRocket === p)
+                this.selectedRocket = null; 
+        }
+    }
+  
+    //#endregion Rocket
 
     step() {
-        // start of rockets
-        for (let p of this.planets) {
-            if (p instanceof Rocket && p.startTime == glo.time) {
-                p.start();
+        // rockets
+        for (let rocket of this.rockets) {
+            if (rocket.startTime == glo.time) {
+                rocket.start();
             }
+            let a = this.accelAtPoint(rocket, rocket.mother);
+            rocket.step(a.x, a.y);
         }
 
-        // step
+        // planets
         for (let p of this.planets) {
             let ex = p.m ? p : (p as Rocket).mother 
             let a = this.accelAtPoint(p, ex);
             p.step(a.x, a.y);
         }   
     }
+
+    // Прискорення, яке створюють в точці p всі планети, за викл. заданої 
+    //
+    accelAtPoint(p: Point, exPlanet: Planet) {
+        let ax = 0, ay = 0;
+        for (const planet of this.planets) {
+            if (planet !== exPlanet) {             
+                let dist = Math.hypot(exPlanet.x - planet.x, exPlanet.y - planet.y);
+                ax += Planet.G * planet.m * (planet.x - p.x) / dist**3;
+                ay += Planet.G * planet.m * (planet.y - p.y) / dist**3;     
+            }
+        }
+        return {x: ax, y: ay};
+    }
+
     
 }
 

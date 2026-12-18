@@ -280,7 +280,7 @@ export class Controller
         };
         // ----------------------------------------------------
 
-        let shift = new Point(0, 0);              // p0 - місце курсору миші
+        let shift = {x: 0, y: 0};           // p0 - місце курсору миші
         let planet: Planet | null = null;      // обрана планета
         let planetVelo: Planet | null = null;  // планета, чія швидкість обрана
         let isMousePressed = false;
@@ -289,16 +289,16 @@ export class Controller
             isMousePressed = true;
 
             const p = new Point(e.offsetX, e.offsetY);
-            planetVelo = this.space.planetVeloUnderPoint(p);
+            planetVelo = this.space.planetVeloAtPoint(p);
             if (planetVelo) {
                 return;
             }
             
-            planet = this.space.planetUnderPoint(p);
-            shift = p;
+            planet = this.space.planetAtPoint(p);
+            shift = {x: e.offsetX, y: e.offsetY};
             if (planet) {
                 // в p0 вносим зсув курсора від центра планети
-                shift = new Point(planet.x - shift.x, planet.y - shift.y);
+                shift = {x: planet.x - shift.x, y: planet.y - shift.y};
                 selectPlanet(planet);
             }
             
@@ -308,10 +308,10 @@ export class Controller
             let p = cursorPoint(e);
             this._mousePos = p;
             // change mouse cursor on velo
-            doc.canvas.style.cursor = this.space.planetVeloUnderPoint(p) ? "pointer" : "auto";
+            doc.canvas.style.cursor = this.space.planetVeloAtPoint(p) ? "pointer" : "auto";
 
-            if (!isMousePressed) return;
-
+            if (!isMousePressed) 
+                return;
 
             if (planetVelo) {
                 planetVelo.vx = (p.x - planetVelo.x) / glo.Kvelo;
@@ -327,7 +327,7 @@ export class Controller
             }
             // creating a new ball
             this.view.draw();
-            this.view.drawGrayCircle(shift, p);
+            this.view.drawGrayCircle(shift.x, shift.y, p);
         };
 
         doc.canvas.onmouseup = (e) => {
@@ -339,7 +339,7 @@ export class Controller
 
             if (!planet && !planetVelo) {
                 let p = cursorPoint(e);
-                let r = shift.distTo(p);
+                let r = Math.hypot(shift.x - p.x, shift.y - p.y);
                 // create a new planet with params
                 if (r > 2) {
                     let ps = getPlanetParams();

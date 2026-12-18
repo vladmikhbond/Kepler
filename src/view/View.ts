@@ -28,29 +28,28 @@ export class View
         ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
         
         for (let p of this.space.planets) {
-            if (p instanceof Rocket) {
-                if (p.visible) {
-                    this.drawRocket(p);
-                }
-            } else {
-                this.drawPlanet(p);
-            }
-            
-            // draw trace
-            if (this.traceMode === TraceMode.Yes) {
-                const ctx2 = doc.canvas2.getContext("2d")!;
-                ctx2.fillStyle = "gray";
-                ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
-            } 
+            this.drawPlanet(p);  
         }
+        for (let p of this.space.rockets) {
+            if (p.visible) 
+                this.drawRocket(p);  
+        }
+
+            
+            // // draw trace
+            // if (this.traceMode === TraceMode.Yes) {
+            //     const ctx2 = doc.canvas2.getContext("2d")!;
+            //     ctx2.fillStyle = "gray";
+            //     ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
+            // } 
+        
     }
 
     drawPlanet(p: Planet) {
         const ctx = doc.canvas.getContext("2d")!;
-        ctx.beginPath();
         ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
         ctx.strokeStyle = ctx.fillStyle = p.color;
-        // circle
+        ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, 2*Math.PI);
 
         if (this.prettyMode == PrettyMode.Beauty) {
@@ -66,7 +65,16 @@ export class View
             ctx.fillRect(vx - 1, vy - 1, 2, 2);
             ctx.stroke();
         }
+        this.drawTrace(p);
     }
+
+    drawTrace(p: Planet) {
+        if (this.traceMode === TraceMode.Yes) {
+            const ctx2 = doc.canvas2.getContext("2d")!;
+            ctx2.fillStyle = "gray";
+            ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
+        }
+    } 
  
     drawRocket(p: Rocket) {
         const ctx = doc.canvas.getContext("2d")!;
@@ -75,29 +83,29 @@ export class View
         ctx.fillStyle = "black";
         // circle
         ctx.arc(p.x - 2, p.y, 2, 0, 2*Math.PI);
-        ctx.fill()
+        ctx.fill();
+        this.drawTrace(p);
     }
    
     
     // -------------------- gray things -------------------
 
-    drawGrayLine(p0: Point, p: Point) {
-        const ctx = <CanvasRenderingContext2D>doc.canvas.getContext("2d");
-        ctx.strokeStyle = "gray";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(p0.x, p0.y);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-    }
+    // drawGrayLine(p0: Point, p: Point) {
+    //     const ctx = <CanvasRenderingContext2D>doc.canvas.getContext("2d");
+    //     ctx.strokeStyle = "gray";
+    //     ctx.lineWidth = 1;
+    //     ctx.beginPath();
+    //     ctx.moveTo(p0.x, p0.y);
+    //     ctx.lineTo(p.x, p.y);
+    //     ctx.stroke();
+    // }
 
-    drawGrayCircle(p0: Point, p: Point) {
+    drawGrayCircle(x: number, y: number, p: Point) {
         const ctx = <CanvasRenderingContext2D>doc.canvas.getContext("2d");
         ctx.strokeStyle = "gray";
         ctx.lineWidth = 1;
-        ctx.beginPath();
-        let x = p0.x, y = p0.y;
-        let r = Math.hypot(p0.x - p.x, p0.y - p.y)
+        ctx.beginPath();        
+        let r = Math.hypot(x - p.x, y - p.y)
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.stroke();
         // print sum energy
