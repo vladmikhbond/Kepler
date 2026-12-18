@@ -32,10 +32,4 @@ export class Planet extends Point  {
         this.y += this.vy;
     }
 
-    // Прискорення від іншої планети
-    accelFrom(other: Planet) {
-        let dist = this.distTo(other);
-        return {x: Planet.G * other.m * (other.x - this.x) / dist**3, 
-                y: Planet.G * other.m * (other.y - this.y) / dist**3};
-    }
 }

@@ -24,6 +24,4 @@ export class Rocket extends Planet  {
             this.visible = true
         }
 
-
-
 }

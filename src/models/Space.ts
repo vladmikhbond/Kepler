@@ -54,60 +54,43 @@ export class Space {
         return null;
     }
 
-    // Прискорення, яке створюють в точці planet всі планети, за викл. planet 
+    // Прискорення, яке створюють в точці p всі планети, за викл. однієї 
     //
-    accelOfPlanet(planet: Planet) {
+    accelAtPoint(p: Point, exPlanet: Planet) {
         let ax = 0, ay = 0;
         for (let other of this.planets) {
-            if (other == planet)
-                continue;
-            let a = planet.accelFrom(other); 
-            ax += a.x;
-            ay += a.y;     
+            if (other == exPlanet || ! other.m )
+                continue; 
+            let dist = p.distTo(other);
+            ax += Planet.G * other.m * (other.x - p.x) / dist**3;
+            ay += Planet.G * other.m * (other.y - p.y) / dist**3;     
         }
         return {x: ax, y: ay};
     }
+
+
 
     //#endregion
        
-    //#region for Rocket 
-
-
-    // Прискорення, яке створюють в точці rocket всі планети, за викл. planet 
-    //
-    accelOfRocket(rocket: Rocket) {
-        let ax = 0, ay = 0;
-        for (let other of this.planets) {
-            if (other == rocket.mother)
-                continue;
-            let a = rocket.accelFrom(other); 
-            ax += a.x;
-            ay += a.y;     
-        }
-        return {x: ax, y: ay};
-    }
+    //#region for Rocket
 
     //#endregion
        
 
     step() {
         // start of rockets
-        for (let planet of this.planets) {
-            let rocket = planet as Rocket;
-            if (rocket && rocket.startTime == glo.time) {
-                rocket.start();
+        for (let p of this.planets) {
+            if (p instanceof Rocket && p.startTime == glo.time) {
+                p.start();
             }
         }
+
         // step
         for (let p of this.planets) {
-            let a = p instanceof Rocket ? 
-                this.accelOfRocket(p) :
-                this.accelOfPlanet(p);        
+            let ex = p.m ? p : (p as Rocket).mother 
+            let a = this.accelAtPoint(p, ex);
             p.step(a.x, a.y);
-        }
-
-
-        
+        }   
     }
     
 }
