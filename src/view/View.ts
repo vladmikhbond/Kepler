@@ -80,8 +80,9 @@ export class View
         // circle
         ctx.arc(ro.x - 2, ro.y, 2, 0, 2*Math.PI);
         ctx.fill();
-        if (ro.visible) 
+        if (ro.visible) {
             this.drawTrace(ro);
+        }
     }
    
     

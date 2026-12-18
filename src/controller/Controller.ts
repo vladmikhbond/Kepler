@@ -3,7 +3,7 @@ import {Planet} from "../models/Planet.js";
 import { Rocket } from "../models/Rocket.js";
 import { Space } from "../models/Space.js";
 import { TraceMode, View } from "../view/View.js";
-import { getPlanetParams, getInfoParams } from "./params.js";
+import { getInfoParams, getPlanetParams, getRocketParams} from "./params.js";
 
 export enum TimeMode {Stop, Play};
 export enum CreateMode {Info, Planet, Rocket, Nebula};
@@ -18,7 +18,7 @@ export class Controller
 
     private _createMode = CreateMode.Planet;
 
-    private _mousePos = new Point(0, 0);
+    private _mousePos = new Point(0, 0); // do not delete
 
     set timeMode(v: TimeMode) {
         if (v == TimeMode.Play) {
@@ -213,7 +213,7 @@ export class Controller
         document.getElementById("rocketParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
         {   
             if (e.key == "Enter") {
-                const ps = getPlanetParams();
+                const ps = getRocketParams();
                 const mother = this.space.selectedPlanet;
                 if (!mother) {
                     // 

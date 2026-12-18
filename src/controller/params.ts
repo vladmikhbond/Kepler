@@ -22,6 +22,17 @@ export function getPlanetParams()
     }
 }
 
+export function getRocketParams()
+{
+    try {
+        return (new Function("", 
+            `return {${doc.rocketParams.value}};`
+        ))();
+    } catch {
+        return errMesage("Grammar error", doc.rocketParams);
+    }
+}
+
 
 
 function errMesage(mes: string, el: HTMLInputElement) {
