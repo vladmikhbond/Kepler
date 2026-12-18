@@ -31,18 +31,8 @@ export class View
             this.drawPlanet(p);  
         }
         for (let p of this.space.rockets) {
-            if (p.visible) 
-                this.drawRocket(p);  
+            this.drawRocket(p);
         }
-
-            
-            // // draw trace
-            // if (this.traceMode === TraceMode.Yes) {
-            //     const ctx2 = doc.canvas2.getContext("2d")!;
-            //     ctx2.fillStyle = "gray";
-            //     ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
-            // } 
-        
     }
 
     drawPlanet(p: Planet) {
@@ -76,15 +66,22 @@ export class View
         }
     } 
  
-    drawRocket(p: Rocket) {
+
+    drawRocket(ro: Rocket) {
         const ctx = doc.canvas.getContext("2d")!;
         ctx.beginPath();
-        ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
+        ctx.lineWidth = ro == this.space.selectedPlanet ? 2 : 1;
         ctx.fillStyle = "black";
+        // coords
+        if (!ro.visible) {
+            ro.x = ro.mother.x;
+            ro.y = ro.mother.y - 5;
+        }
         // circle
-        ctx.arc(p.x - 2, p.y, 2, 0, 2*Math.PI);
+        ctx.arc(ro.x - 2, ro.y, 2, 0, 2*Math.PI);
         ctx.fill();
-        this.drawTrace(p);
+        if (ro.visible) 
+            this.drawTrace(ro);
     }
    
     

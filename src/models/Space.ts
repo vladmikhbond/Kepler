@@ -22,7 +22,7 @@ export class Space {
         this.selectedRocket = null;
     }
 
-    //#region for Planet 
+    //#region Planet 
  
     addPlanet(planet: Planet) {
         this.planets.push(planet);

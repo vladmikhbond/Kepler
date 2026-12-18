@@ -1,5 +1,6 @@
 import { glo, doc, Point, takeFocusOff, cursorPoint } from "../globals.js";
 import {Planet} from "../models/Planet.js";
+import { Rocket } from "../models/Rocket.js";
 import { Space } from "../models/Space.js";
 import { TraceMode, View } from "../view/View.js";
 import { getPlanetParams, getInfoParams } from "./params.js";
@@ -10,6 +11,7 @@ export enum CreateMode {Info, Planet, Rocket, Nebula};
 
 export class Controller 
 {
+
     space: Space;
     view: View;
     private _timer = 0;   // base field for timeMode property
@@ -45,14 +47,15 @@ export class Controller
 
         // switch mouse handlers
         switch (value) {
+            case CreateMode.Info: 
+                si.display = "inline"; 
+                break;
             case CreateMode.Planet:
                 this.setPlanetHandlers();
                 sp.display = "inline";
-                break;
-            case CreateMode.Info: 
-                si.display = "inline"; 
-                break;                
+                break;   
             case CreateMode.Rocket: 
+                this.setRocketHandlers();
                 sr.display = "inline"; 
                 break;
             case CreateMode.Nebula: 
@@ -179,10 +182,51 @@ export class Controller
                 const ps = getPlanetParams();
                 const pl = this.space.selectedPlanet;
                 if (pl) {
-                    pl.m = ps.m ?? pl.m;
-                    pl.color = ps.color ?? pl.color;
-                    pl.vx = ps.vx ?? pl.vx;
-                    pl.vy = ps.vy ?? pl.vy;
+                    if (ps.m) pl.m = ps.m;
+                    if (ps.vx) pl.vx = ps.vx;
+                    if (ps.vy) pl.vy = ps.vy;
+                    if (ps.color) pl.color = ps.color;
+                }
+                takeFocusOff();
+                this.view.draw();
+            }      
+        });  
+
+        // Planet params keydown
+        document.getElementById("planetParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        {   
+            if (e.key == "Enter") {
+                const ps = getPlanetParams();
+                const pl = this.space.selectedPlanet;
+                if (pl) {
+                    if (ps.m) pl.m = ps.m;
+                    if (ps.vx) pl.vx = ps.vx;
+                    if (ps.vy) pl.vy = ps.vy;
+                    if (ps.color) pl.color = ps.color;
+                }
+                takeFocusOff();
+                this.view.draw();
+            }      
+        });  
+
+        // Rocket params keydown
+        document.getElementById("rocketParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        {   
+            if (e.key == "Enter") {
+                const ps = getPlanetParams();
+                const mother = this.space.selectedPlanet;
+                if (!mother) {
+                    // 
+                    return;
+                }
+                const ro = this.space.rockets.find(r => r.mother == mother );
+                if (ro) {
+                    // change
+                    if (ps.st) ro.startTime = ps.st;
+                    if (ps.v)  ro.v = ps.v;   
+                } else {
+                    // add a new rocket
+                    this.space.addRocket(new Rocket(ps.v, mother, ps.st));
                 }
                 takeFocusOff();
                 this.view.draw();
@@ -273,6 +317,8 @@ export class Controller
     {
         // --------------- inner functions ---------------------
 
+        // Do the planet selected and show its params
+        // 
         const selectPlanet = (planet: Planet) => {
             this.space.selectedPlanet = planet;
             doc.planetParams.value = `m: ${planet.m}, color: '${planet.color}', ` + 
@@ -280,14 +326,14 @@ export class Controller
         };
         // ----------------------------------------------------
 
-        let shift = {x: 0, y: 0};           // p0 - місце курсору миші
+        let shift = {x: 0, y: 0};              // зсув курсору миші від центра планети
         let planet: Planet | null = null;      // обрана планета
         let planetVelo: Planet | null = null;  // планета, чія швидкість обрана
         let isMousePressed = false;
 
         doc.canvas.onmousedown = (e) => {
             isMousePressed = true;
-
+ 
             const p = new Point(e.offsetX, e.offsetY);
             planetVelo = this.space.planetVeloAtPoint(p);
             if (planetVelo) {
@@ -354,6 +400,9 @@ export class Controller
 
     }
 
+    setRocketHandlers() {
+        
+    }
 
     setModelSize(h: number, w: number) {
         document.documentElement.style.setProperty('--canvas-width', w+'px');
