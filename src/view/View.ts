@@ -26,12 +26,17 @@ export class View
     draw() {
         this.ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
 
+        this.ctx.save()
+        this.ctx.scale(glo.S, glo.S);
+
         for (let lanet of this.space.planets) {
             this.drawPlanet(lanet);  
         }
         for (let rocket of this.space.rockets) {
             this.drawRocket(rocket);
         }
+        
+        this.ctx.restore();
     }
 
     drawPlanet(p: Planet) {

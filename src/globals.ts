@@ -7,7 +7,7 @@ export const glo =
     
     Kvelo: 100,      // for velocity drawing
     Kg: 1000,        // for gravity range
-
+    S: 1,
 }
 
 export const doc = 
