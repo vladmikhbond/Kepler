@@ -58,6 +58,30 @@ export class View
         this.drawTrace(p);
     }
 
+    drawRocket(ro: Rocket) {
+        const KVELO = 5;
+        const ctx = doc.canvas.getContext("2d")!;
+        ctx.beginPath();
+        ctx.lineWidth = ro == this.space.selectedPlanet ? 2 : 1;
+        ctx.fillStyle = "black";
+        
+        if (ro.visible) {
+            // line
+            ctx.beginPath();
+            ctx.moveTo(ro.x, ro.y);
+            ctx.lineTo(ro.x + ro.vx * KVELO, ro.y + ro.vy * KVELO);
+            ctx.stroke();
+            this.drawTrace(ro);
+        } else {
+            // circle
+            ro.x = ro.mother.x;
+            ro.y = ro.mother.y - 5;
+            ctx.arc(ro.x - 2, ro.y, 2, 0, 2*Math.PI);
+            ctx.fill();            
+        }
+
+    }
+   
     drawTrace(p: Planet) {
         if (this.traceMode === TraceMode.Yes) {
             const ctx2 = doc.canvas2.getContext("2d")!;
@@ -66,25 +90,6 @@ export class View
         }
     } 
  
-
-    drawRocket(ro: Rocket) {
-        const ctx = doc.canvas.getContext("2d")!;
-        ctx.beginPath();
-        ctx.lineWidth = ro == this.space.selectedPlanet ? 2 : 1;
-        ctx.fillStyle = "black";
-        // coords
-        if (!ro.visible) {
-            ro.x = ro.mother.x;
-            ro.y = ro.mother.y - 5;
-        }
-        // circle
-        ctx.arc(ro.x - 2, ro.y, 2, 0, 2*Math.PI);
-        ctx.fill();
-        if (ro.visible) {
-            this.drawTrace(ro);
-        }
-    }
-   
     
     // -------------------- gray things -------------------
 

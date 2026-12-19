@@ -18,7 +18,7 @@ export class Controller
 
     private _createMode = CreateMode.Planet;
 
-    private _mousePos = new Point(0, 0); // do not delete
+    private _mousePos = new Point(0, 0);     // do not delete this
 
     set timeMode(v: TimeMode) {
         if (v == TimeMode.Play) {
@@ -174,23 +174,7 @@ export class Controller
                 takeFocusOff();
             }      
         });  
-
-        // Planet params keydown
-        document.getElementById("planetParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
-        {   
-            if (e.key == "Enter") {
-                const ps = getPlanetParams();
-                const pl = this.space.selectedPlanet;
-                if (pl) {
-                    if (ps.m) pl.m = ps.m;
-                    if (ps.vx) pl.vx = ps.vx;
-                    if (ps.vy) pl.vy = ps.vy;
-                    if (ps.color) pl.color = ps.color;
-                }
-                takeFocusOff();
-                this.view.draw();
-            }      
-        });  
+ 
 
         // Planet params keydown
         document.getElementById("planetParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
