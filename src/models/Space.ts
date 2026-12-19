@@ -33,8 +33,9 @@ export class Space {
         let idx = this.planets.indexOf(p);
         if (idx != -1) {
             this.planets.splice(idx, 1);
-            if (this.selectedPlanet === p)
+            if (this.selectedPlanet === p) {
                 this.selectedPlanet = null; 
+            }
         }
     }
 
@@ -70,12 +71,14 @@ export class Space {
         this.rockets.push(rocket);
         this.selectedRocket = rocket;
     }
-    deleteRocket(p: Rocket) {
-        let idx = this.rockets.indexOf(p);
+
+    deleteRocket(rocket: Rocket) {
+        let idx = this.rockets.indexOf(rocket);
         if (idx != -1) {
-        this.rockets.splice(idx, 1);
-            if (this.selectedRocket === p)
+            this.rockets.splice(idx, 1);
+            if (this.selectedRocket === rocket) {
                 this.selectedRocket = null; 
+            }
         }
     }
   

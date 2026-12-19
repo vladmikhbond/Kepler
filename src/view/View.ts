@@ -8,8 +8,9 @@ export enum TraceMode {No, Yes};
 
 export class View 
 {    
-
     private space: Space;
+    private ctx = doc.canvas.getContext("2d")!;
+    private ctx2 = doc.canvas2.getContext("2d")!;
 
     public prettyMode = PrettyMode.Draft;
     public traceMode = TraceMode.No;
@@ -19,24 +20,22 @@ export class View
     }
 
     clearTrace() {
-        const ctx2 = doc.canvas2.getContext("2d")!;
-        ctx2.clearRect(0, 0, doc.canvas2.width, doc.canvas2.height);
+        this.ctx2.clearRect(0, 0, doc.canvas2.width, doc.canvas2.height);
     }
 
     draw() {
-        const ctx = doc.canvas.getContext("2d")!;
-        ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
-        
-        for (let p of this.space.planets) {
-            this.drawPlanet(p);  
+        this.ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
+
+        for (let lanet of this.space.planets) {
+            this.drawPlanet(lanet);  
         }
-        for (let p of this.space.rockets) {
-            this.drawRocket(p);
+        for (let rocket of this.space.rockets) {
+            this.drawRocket(rocket);
         }
     }
 
     drawPlanet(p: Planet) {
-        const ctx = doc.canvas.getContext("2d")!;
+        const ctx = this.ctx;
         ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
         ctx.strokeStyle = ctx.fillStyle = p.color;
         ctx.beginPath();
@@ -47,75 +46,72 @@ export class View
         } 
         else 
         {
-            // velo
+            // draw velo
             const vx = p.x + p.vx * glo.Kvelo;
             const vy = p.y + p.vy * glo.Kvelo;
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(vx, vy);
             ctx.fillRect(vx - 1, vy - 1, 2, 2);
+
             ctx.stroke();
         }
         this.drawTrace(p);
     }
 
     drawRocket(ro: Rocket) {
-        const KVELO = 5;
-        const ctx = doc.canvas.getContext("2d")!;
-        ctx.beginPath();
-        ctx.lineWidth = ro == this.space.selectedPlanet ? 2 : 1;
-        ctx.fillStyle = "black";
-        
+        const KVELO = 8;
+        const ctx = this.ctx;
+
+        ctx.beginPath();        
         if (ro.visible) {
             // line
-            ctx.beginPath();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "black";
+
             ctx.moveTo(ro.x, ro.y);
-            ctx.lineTo(ro.x + ro.vx * KVELO, ro.y + ro.vy * KVELO);
+            let v = Math.hypot(ro.vx, ro.vy);
+            if (v == 0) v = 1;
+            let x = ro.x + ro.vx / v * KVELO;
+            let y = ro.y + ro.vy / v * KVELO;
+            
+            ctx.lineTo(x, y);
             ctx.stroke();
+
             this.drawTrace(ro);
         } else {
             // circle
+            ctx.fillStyle = "black";
             ro.x = ro.mother.x;
             ro.y = ro.mother.y - 5;
             ctx.arc(ro.x - 2, ro.y, 2, 0, 2*Math.PI);
             ctx.fill();            
         }
-
     }
    
     drawTrace(p: Planet) {
         if (this.traceMode === TraceMode.Yes) {
-            const ctx2 = doc.canvas2.getContext("2d")!;
-            ctx2.fillStyle = "gray";
-            ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
+            this.ctx2.fillStyle = "gray";
+            this.ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
         }
     } 
  
     
     // -------------------- gray things -------------------
 
-    // drawGrayLine(p0: Point, p: Point) {
-    //     const ctx = <CanvasRenderingContext2D>doc.canvas.getContext("2d");
-    //     ctx.strokeStyle = "gray";
-    //     ctx.lineWidth = 1;
-    //     ctx.beginPath();
-    //     ctx.moveTo(p0.x, p0.y);
-    //     ctx.lineTo(p.x, p.y);
-    //     ctx.stroke();
-    // }
-
     drawGrayCircle(x: number, y: number, p: Point) {
-        const ctx = <CanvasRenderingContext2D>doc.canvas.getContext("2d");
+        const ctx = this.ctx;
         ctx.strokeStyle = "gray";
         ctx.lineWidth = 1;
+
         ctx.beginPath();        
         let r = Math.hypot(x - p.x, y - p.y)
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.stroke();
-        // print sum energy
-        ctx.fillText("R = " + r, p.x, p.y );
+        //
+        ctx.strokeText("R = " + r.toFixed(0), p.x + 5, p.y -5 );
     }
 
-    // -----------------------------------------------------
+    // --------------------------- DOM --------------------------
     showTime() {        
         doc.info.innerHTML = `T=${glo.time}`;
     }   

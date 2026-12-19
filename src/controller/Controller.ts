@@ -11,7 +11,6 @@ export enum CreateMode {Info, Planet, Rocket, Nebula};
 
 export class Controller 
 {
-
     space: Space;
     view: View;
     private _timer = 0;   // base field for timeMode property
@@ -38,28 +37,28 @@ export class Controller
 
     set createMode(value: CreateMode) 
     {
-        let si = document.getElementById("infoParams")!.style;
-        let sp = document.getElementById("planetParams")!.style;
-        let sr = document.getElementById("rocketParams")!.style;
-        let sn = document.getElementById("nebulaParams")!.style;
+        let infoStyle = document.getElementById("infoParams")!.style;
+        let planetStyle = document.getElementById("planetParams")!.style;
+        let rocketStyle = document.getElementById("rocketParams")!.style;
+        let nebulaStyle = document.getElementById("nebulaParams")!.style;
         
-        si.display = sp.display = sr.display = sn.display = "none";
+        infoStyle.display = planetStyle.display = rocketStyle.display = nebulaStyle.display = "none";
 
         // switch mouse handlers
         switch (value) {
             case CreateMode.Info: 
-                si.display = "inline"; 
+                infoStyle.display = "inline"; 
                 break;
             case CreateMode.Planet:
                 this.setPlanetHandlers();
-                sp.display = "inline";
+                planetStyle.display = "inline";
                 break;   
             case CreateMode.Rocket: 
                 this.setRocketHandlers();
-                sr.display = "inline"; 
+                rocketStyle.display = "inline"; 
                 break;
             case CreateMode.Nebula: 
-                sn.display = "inline"; 
+                nebulaStyle.display = "inline"; 
                 break;
         }
         this._createMode = value;
@@ -96,7 +95,11 @@ export class Controller
 
     addEventHandlers() 
     {
-        // Start-stop model time
+        // ----------------------- inner functions -----------------------------
+        const daughterOf = (mother: Planet) => this.space.rockets.find(r => r.mother == mother);
+        // ---------------------------------------------------------------------
+
+        // Start-stop the model time
         document.getElementById("runButton")!.addEventListener("click", () => 
         {
             this.timeMode = this.timeMode == TimeMode.Stop ? 
@@ -156,8 +159,15 @@ export class Controller
                 case 'Delete':
                     switch (this.createMode) {
                         case CreateMode.Planet:
-                            if (this.space.selectedPlanet)
+                            if (this.space.selectedPlanet) {
                                 this.space.deletePlanet(this.space.selectedPlanet);
+                            }
+                            break;
+                        case CreateMode.Rocket:
+                            if (this.space.selectedPlanet) {
+                                const rocket = daughterOf(this.space.selectedPlanet);
+                                if (rocket) this.space.deleteRocket(rocket);
+                            }
                             break;
                     }   
                     this.view.draw();
@@ -181,12 +191,12 @@ export class Controller
         {   
             if (e.key == "Enter") {
                 const ps = getPlanetParams();
-                const pl = this.space.selectedPlanet;
-                if (pl) {
-                    if (ps.m) pl.m = ps.m;
-                    if (ps.vx) pl.vx = ps.vx;
-                    if (ps.vy) pl.vy = ps.vy;
-                    if (ps.color) pl.color = ps.color;
+                const planet = this.space.selectedPlanet;
+                if (planet) {
+                    if (ps.m) planet.m = ps.m;
+                    if (ps.vx) planet.vx = ps.vx;
+                    if (ps.vy) planet.vy = ps.vy;
+                    if (ps.color) planet.color = ps.color;
                 }
                 takeFocusOff();
                 this.view.draw();
@@ -203,11 +213,11 @@ export class Controller
                     // 
                     return;
                 }
-                const ro = this.space.rockets.find(r => r.mother == mother );
-                if (ro) {
+                const rocket = daughterOf(mother);
+                if (rocket) {
                     // change
-                    if (ps.st) ro.startTime = ps.st;
-                    if (ps.v)  ro.v = ps.v;   
+                    if (ps.st) rocket.startTime = ps.st;
+                    if (ps.v)  rocket.v = ps.v;   
                 } else {
                     // add a new rocket
                     this.space.addRocket(new Rocket(ps.v, mother, ps.st));
@@ -216,8 +226,6 @@ export class Controller
                 this.view.draw();
             }      
         });  
-
-
 
     }
 
@@ -386,6 +394,7 @@ export class Controller
 
     setRocketHandlers() {
         
+                
     }
 
     setModelSize(h: number, w: number) {
@@ -397,6 +406,7 @@ export class Controller
         doc.canvas2.width = w;
         this.view.draw();
     }
+
 
 
 

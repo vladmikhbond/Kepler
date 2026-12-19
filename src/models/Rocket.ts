@@ -19,8 +19,13 @@ export class Rocket extends Planet  {
             this.x = this.mother.x;
             this.y = this.mother.y;
             let motherV = Math.hypot(this.mother.vx, this.mother.vy);
-            this.vx = this.mother.vx + this.v * this.mother.vx / motherV;
-            this.vy = this.mother.vy + this.v * this.mother.vy / motherV;
+            if (motherV == 0) {
+                this.vx = this.v;
+                this.vy = 0;
+            } else {
+                this.vx = this.mother.vx + this.v * this.mother.vx / motherV;
+                this.vy = this.mother.vy + this.v * this.mother.vy / motherV;
+            }
             this.visible = true;
         }
 
