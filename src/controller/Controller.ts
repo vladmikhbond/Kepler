@@ -81,6 +81,8 @@ export class Controller
         //
         this.addEventHandlers();
         this.addDataHandlers() 
+        //
+        doc.scaleRange.dispatchEvent(new Event("change"));
     }
 
     step() { 
@@ -100,7 +102,7 @@ export class Controller
         // ---------------------------------------------------------------------
 
         // Start-stop the model time
-        document.getElementById("runButton")!.addEventListener("click", () => 
+        doc.runButton.addEventListener("click", () => 
         {
             this.timeMode = this.timeMode == TimeMode.Stop ? 
                             TimeMode.Play : 
@@ -125,11 +127,14 @@ export class Controller
 
 
         // Set Create Mode
-        document.getElementById("createMode")!.addEventListener("change", (e: Event) =>
+        document.getElementById("createModeSel")!.addEventListener("change", (e: Event) =>
         {
             let str = (e.target as HTMLSelectElement).value;
             const key = str as keyof typeof CreateMode;
-            this.createMode = CreateMode[key];        
+            this.createMode = CreateMode[key];
+            // reset scale
+            doc.scaleRange.value = "0";
+            doc.scaleRange.dispatchEvent(new Event("change"));
         });       
 
         // Pretty mode: Draft-Beauty toggle 
@@ -138,6 +143,14 @@ export class Controller
             this.view.prettyMode = 1 - this.view.prettyMode;
             this.view.draw();
 
+        });  
+        
+        // Scale
+        //
+        doc.scaleRange.addEventListener("change", (e) => {
+            View.S = +(<HTMLInputElement>(e.target)).value;
+            this.view.clearTrace();
+            this.view.draw();
         });  
         
         // Trace mode: Yes-No toggle

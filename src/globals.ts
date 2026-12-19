@@ -7,7 +7,6 @@ export const glo =
     
     Kvelo: 100,      // for velocity drawing
     Kg: 1000,        // for gravity range
-    S: 1,
 }
 
 export const doc = 
@@ -15,13 +14,15 @@ export const doc =
     canvas: <HTMLCanvasElement>document.getElementById("canvas"),
     canvas2: <HTMLCanvasElement>document.getElementById("canvas2"),
     
-    createModeButton: <HTMLSpanElement>document.getElementById("runButton"), 
+    runButton: <HTMLSpanElement>document.getElementById("runButton"), 
     info: <HTMLSpanElement>document.getElementById("info"),
+    scaleRange: <HTMLSelectElement>document.getElementById("scaleRange"),
+
     // params
     infoParams: <HTMLInputElement>(document.getElementById("infoParams")),
     planetParams: <HTMLInputElement>(document.getElementById("planetParams")),
     rocketParams: <HTMLInputElement>(document.getElementById("rocketParams")),
-
+       
 }
 
 //

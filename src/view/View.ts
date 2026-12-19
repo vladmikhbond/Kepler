@@ -8,12 +8,14 @@ export enum TraceMode {No, Yes};
 
 export class View 
 {    
-    private space: Space;
-    private ctx = doc.canvas.getContext("2d")!;
-    private ctx2 = doc.canvas2.getContext("2d")!;
+    static S = 1          // scale
 
-    public prettyMode = PrettyMode.Draft;
-    public traceMode = TraceMode.No;
+    private space: Space
+    private ctx = doc.canvas.getContext("2d")!
+    private ctx2 = doc.canvas2.getContext("2d")!
+
+    public prettyMode = PrettyMode.Draft
+    public traceMode = TraceMode.No
 
     constructor(space: Space) {
         this.space = space;
@@ -23,11 +25,21 @@ export class View
         this.ctx2.clearRect(0, 0, doc.canvas2.width, doc.canvas2.height);
     }
 
+    transformation(canvas: HTMLCanvasElement) {
+        const ctx = canvas.getContext("2d")!
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        ctx.translate(cx, cy);
+        let q = 2**-View.S;
+        ctx.scale(q, q);
+        ctx.translate(-cx, -cy);
+    }
+
     draw() {
         this.ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
 
         this.ctx.save()
-        this.ctx.scale(glo.S, glo.S);
+        this.transformation(doc.canvas);
 
         for (let lanet of this.space.planets) {
             this.drawPlanet(lanet);  
@@ -35,7 +47,6 @@ export class View
         for (let rocket of this.space.rockets) {
             this.drawRocket(rocket);
         }
-        
         this.ctx.restore();
     }
 
@@ -95,8 +106,12 @@ export class View
    
     drawTrace(p: Planet) {
         if (this.traceMode === TraceMode.Yes) {
-            this.ctx2.fillStyle = "gray";
+            this.ctx2.save();
+            this.transformation(doc.canvas2);
+
+            this.ctx2.fillStyle = "darkgray";
             this.ctx2.fillRect(p.x-0.5, p.y-0.5, 1, 1);
+            this.ctx2.restore();
         }
     } 
  

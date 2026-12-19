@@ -18,7 +18,7 @@
 
       <!------------------ top panel 1 ---------------->
       <section class="flex-section">
-          <select id="createMode" aria-label="Select" required>
+          <select id="createModeSel" aria-label="Select" required>
               <option value="Info">Info</option>
               <option value="Planet" selected >Planet</option>
               <option value="Rocket">Rocket</option>
@@ -41,6 +41,9 @@
           <label> Trace
             <input id="traceModeCb" type="checkbox" title="trace mode"> 
           </label> 
+          <label> Scale
+            <input id="scaleRange" type="range" min="0"  max="6" value="0"  title="scale"> 
+          </label>          
           <div>
             <button id="clearButton" title="Clear Space" class="emoji-font">C</button>     
             <button id="helpButton" title="Help" class="emoji-font">❓</button>          
