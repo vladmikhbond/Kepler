@@ -1,11 +1,11 @@
 import { Planet } from "./Planet.js";
+import { glo } from "../globals.js"; 
 
 // Тіло без маси
 //
 export class Rocket extends Planet  {
         mother: Planet              // материнська планета 
         startTime: number           // час старту
-        visible: boolean = false
         v: number                   // скалярна швидкість відносно планети
 
         constructor(v: number, mother: Planet, startTime: number) { 
@@ -13,6 +13,10 @@ export class Rocket extends Planet  {
             this.mother = mother;
             this.startTime = startTime;
             this.v = v;
+        }
+
+        get visible() {
+            return this.startTime < glo.time;
         }
 
         start() {
@@ -26,7 +30,6 @@ export class Rocket extends Planet  {
                 this.vx = this.mother.vx + this.v * this.mother.vx / motherV;
                 this.vy = this.mother.vy + this.v * this.mother.vy / motherV;
             }
-            this.visible = true;
         }
 
 }

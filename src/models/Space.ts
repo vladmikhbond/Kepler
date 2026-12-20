@@ -1,15 +1,17 @@
 import { glo, Point } from "../globals.js"; 
+import { Nebula } from "./Nebula.js";
 
 import {Planet} from "./Planet.js";
 import { Rocket } from "./Rocket.js";
 
 
 export class Space {
-    planets: Planet[] = [];
-    rockets: Rocket[] = [];
+    planets: Planet[] = []
+    rockets: Rocket[] = []
+    nebulas: Nebula[] = []
 
-    selectedPlanet: Planet | null = null;
-    selectedRocket: Rocket | null = null;
+    selectedPlanet: Planet | null = null
+    selectedRocket: Rocket | null = null
     
     // constructor() {
     //     this.clear()
@@ -81,10 +83,28 @@ export class Space {
             }
         }
     }
-  
+
     //#endregion Rocket
 
+    //#region Nebula
+
+    addNebula(nebula: Nebula) {
+        nebula.space = this;
+        this.nebulas.push(nebula);
+    }
+
+    //#endregion Rocket
+
+
     step() {
+
+        // nebulas
+        for (let nebula of this.nebulas) {
+            if (nebula.startTime == glo.time) {
+                nebula.start();
+            } 
+        }
+        
         // rockets
         for (let rocket of this.rockets) {
             if (rocket.startTime == glo.time) {
