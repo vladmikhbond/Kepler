@@ -4,7 +4,7 @@ import {Planet} from "../models/Planet.js";
 import { Rocket } from "../models/Rocket.js";
 import { Space } from "../models/Space.js";
 import { TraceMode, View } from "../view/View.js";
-import { getInfoParams, getNebulaParams, getParams, getPlanetParams, getRocketParams} from "./params.js";
+import { getParams} from "./params.js";
 
 export enum TimeMode {Stop, Play};
 export enum CreateMode {Info, Planet, Rocket, Nebula};
@@ -77,7 +77,7 @@ export class Controller
         // set UI    
         this.timeMode = TimeMode.Stop;
         this.createMode = CreateMode.Planet;
-        const ps = getInfoParams();
+        const ps = getParams(doc.infoParams);
         this.setModelSize(ps.h, ps.w);
         //
         this.addEventHandlers();
@@ -179,8 +179,12 @@ export class Controller
                             break;
                         case CreateMode.Rocket:
                             if (this.space.selectedPlanet) {
-                                const rocket = daughterOf(this.space.selectedPlanet);
-                                if (rocket) this.space.deleteRocket(rocket);
+                                this.space.deleteRocket(this.space.selectedPlanet);
+                            }
+                            break;
+                        case CreateMode.Nebula:
+                            if (this.space.selectedPlanet) {
+                                this.space.deleteNebula(this.space.selectedPlanet);
                             }
                             break;
                     }   
@@ -399,7 +403,7 @@ export class Controller
                 let r = Math.hypot(shift.x - p.x, shift.y - p.y);
                 // create a new planet with params
                 if (r > 2) {
-                    let ps = getPlanetParams();
+                    let ps = getParams(doc.planetParams);
                     let newPlanet = new Planet(shift.x, shift.y, 0, 0, ps.m, r, ps.color);
                     this.space.planets.push(newPlanet);
                     selectPlanet(newPlanet);

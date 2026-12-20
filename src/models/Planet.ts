@@ -1,18 +1,17 @@
-import {Point} from "../globals.js"
-
 // Тіло помітної маси
 //
-export class Planet extends Point  {
-    static G = 1
+export class Planet   {
+    static G = 1    // стала гравітації Ньютона
 
+    x: number
+    y: number
     vx: number
     vy: number
     m: number
     r: number
     color: string;
     
-    constructor(x:number, y:number, vx:number, vy:number, m:number, r:number, color: string) { 
-        super(x, y);      
+    constructor(x:number, y:number, vx:number, vy:number, m:number, r:number, color: string) {       
         this.x = x;
         this.y = y;
         this.vx = vx;

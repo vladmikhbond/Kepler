@@ -43,7 +43,7 @@ export class Space {
     //
     planetAtPoint(p: Point) {
         for (let planet of this.planets) {
-            let dist = planet.distTo(p);
+            let dist = Math.hypot(planet.x - p.x, planet.y - p.y);
             if (dist < Math.max(5, planet.r) ) {
                 return planet;
             }
@@ -55,8 +55,8 @@ export class Space {
     //
     planetVeloAtPoint(p: Point) {
         for (let planet of this.planets) {
-            const q = new Point(planet.x + planet.vx * glo.Kvelo, planet.y + planet.vy * glo.Kvelo)
-            if (q.distTo(p) <= 3) {
+            let dist = Math.hypot(planet.x + planet.vx * glo.Kvelo - p.x, planet.y + planet.vy * glo.Kvelo - p.y);
+            if (dist <= 3) {
                 return planet;
             }
         }
@@ -68,7 +68,7 @@ export class Space {
     //#region Rocket
 
     addOrChangeRocket(rocket: Rocket) {
-        let oldRocket = this.nebulas.find(o => o.mother == rocket.mother)
+        let oldRocket = this.rockets.find(o => o.mother == rocket.mother)
         if (oldRocket) {
             Object.assign(oldRocket, rocket)
         } else {            
@@ -76,11 +76,11 @@ export class Space {
         }
     }
 
-    deleteRocket(rocket: Rocket) {
+    deleteRocket(planet: Planet) {
+        let rocket = this.rockets.find(r => r.mother == planet)
+        if (!rocket) return;
         let idx = this.rockets.indexOf(rocket);
-        if (idx != -1) {
-            this.rockets.splice(idx, 1);
-        }
+        if (idx != -1) this.rockets.splice(idx, 1);
     }
 
     //#endregion Rocket
@@ -95,6 +95,13 @@ export class Space {
         } else {            
             this.nebulas.push(nebula);
         }
+    }
+
+    deleteNebula(planet: Planet) {
+        let nebula = this.nebulas.find(n => n.mother == planet)
+        if (!nebula) return;
+        let idx = this.nebulas.indexOf(nebula);
+        if (idx != -1) this.nebulas.splice(idx, 1);
     }
 
     //#endregion Rocket

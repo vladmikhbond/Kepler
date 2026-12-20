@@ -1,12 +1,8 @@
 export const glo = 
 {
-
     INTERVAL: 10,
-    time: 0,      // time in ticks 
-
-    
+    time: 0,         // time in ticks   
     Kvelo: 100,      // for velocity drawing
-    Kg: 1000,        // for gravity range
 }
 
 export const doc = 
@@ -34,11 +30,6 @@ export class Point {
     constructor(x:number, y:number) {
         this.x = x;
         this.y = y;
-    }
-    
-    // Відстань до іншої точки
-    distTo(other: Point) {
-        return Math.hypot(this.x - other.x, this.y - other.y);
     }
 }
 
