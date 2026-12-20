@@ -22,6 +22,7 @@ export const doc =
     infoParams: <HTMLInputElement>(document.getElementById("infoParams")),
     planetParams: <HTMLInputElement>(document.getElementById("planetParams")),
     rocketParams: <HTMLInputElement>(document.getElementById("rocketParams")),
+    nebulaParams: <HTMLInputElement>(document.getElementById("nebulaParams")),
        
 }
 

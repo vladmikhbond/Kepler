@@ -90,7 +90,12 @@ export class Space {
 
     addNebula(nebula: Nebula) {
         nebula.space = this;
-        this.nebulas.push(nebula);
+        let oldNebula = this.nebulas.find(o => o.mother == nebula.mother)
+        if (oldNebula) {
+            Object.assign(oldNebula, nebula)
+        } else {            
+            this.nebulas.push(nebula);
+        }
     }
 
     //#endregion Rocket

@@ -33,6 +33,28 @@ export function getRocketParams()
     }
 }
 
+export function getNebulaParams()
+{
+    try {
+        return (new Function("", 
+            `return {${doc.nebulaParams.value}};`
+        ))();
+    } catch {
+        return errMesage("Grammar error", doc.nebulaParams);
+    }
+}
+
+export function getParams(el: HTMLInputElement)
+{
+    try {
+        return (new Function("", 
+            `return {${el.value}};`
+        ))();
+    } catch {
+        return errMesage("Grammar error", el);
+    }
+}
+
 
 
 function errMesage(mes: string, el: HTMLInputElement) {

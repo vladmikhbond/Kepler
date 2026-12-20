@@ -1,9 +1,10 @@
 import { glo, doc, Point, takeFocusOff, cursorPoint } from "../globals.js";
+import { Nebula } from "../models/Nebula.js";
 import {Planet} from "../models/Planet.js";
 import { Rocket } from "../models/Rocket.js";
 import { Space } from "../models/Space.js";
 import { TraceMode, View } from "../view/View.js";
-import { getInfoParams, getPlanetParams, getRocketParams} from "./params.js";
+import { getInfoParams, getNebulaParams, getParams, getPlanetParams, getRocketParams} from "./params.js";
 
 export enum TimeMode {Stop, Play};
 export enum CreateMode {Info, Planet, Rocket, Nebula};
@@ -189,10 +190,10 @@ export class Controller
         });
 
         // Info params keydown
-        document.getElementById("infoParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        doc.infoParams.addEventListener("keydown", (e: KeyboardEvent) => 
         {   
             if (e.key == "Enter") {
-                const ps = getInfoParams();
+                const ps = getParams(doc.infoParams);
                 this.setModelSize(ps.h, ps.w);
                 takeFocusOff();
             }      
@@ -200,10 +201,10 @@ export class Controller
  
 
         // Planet params keydown
-        document.getElementById("planetParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        doc.planetParams.addEventListener("keydown", (e: KeyboardEvent) => 
         {   
             if (e.key == "Enter") {
-                const ps = getPlanetParams();
+                const ps = getParams(doc.planetParams);
                 const planet = this.space.selectedPlanet;
                 if (planet) {
                     if (ps.m) planet.m = ps.m;
@@ -217,10 +218,10 @@ export class Controller
         });  
 
         // Rocket params keydown
-        document.getElementById("rocketParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        doc.rocketParams.addEventListener("keydown", (e: KeyboardEvent) => 
         {   
             if (e.key == "Enter") {
-                const ps = getRocketParams();
+                const ps = getParams(doc.rocketParams);
                 const mother = this.space.selectedPlanet;
                 if (!mother) {
                     // 
@@ -239,6 +240,21 @@ export class Controller
                 this.view.draw();
             }      
         });  
+
+        // Rocket params keydown
+        doc.nebulaParams.addEventListener("keydown", (e: KeyboardEvent) => 
+        {   
+            if (e.key == "Enter") {
+                const mother = this.space.selectedPlanet;
+                if (mother) {
+                    const ps = getParams(doc.nebulaParams);
+                    this.space.addNebula(new Nebula(ps.n, mother, ps.st));
+                }
+                takeFocusOff();
+                this.view.draw();
+            }      
+        });  
+
 
     }
 
