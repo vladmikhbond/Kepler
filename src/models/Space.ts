@@ -11,7 +11,6 @@ export class Space {
     nebulas: Nebula[] = []
 
     selectedPlanet: Planet | null = null
-    selectedRocket: Rocket | null = null
     
     // constructor() {
     //     this.clear()
@@ -21,7 +20,6 @@ export class Space {
         this.planets = [];
         this.selectedPlanet = null;
         this.rockets = [];
-        this.selectedRocket = null;
     }
 
     //#region Planet 
@@ -69,18 +67,19 @@ export class Space {
     
     //#region Rocket
 
-    addRocket(rocket: Rocket) {
-        this.rockets.push(rocket);
-        this.selectedRocket = rocket;
+    addOrChangeRocket(rocket: Rocket) {
+        let oldRocket = this.nebulas.find(o => o.mother == rocket.mother)
+        if (oldRocket) {
+            Object.assign(oldRocket, rocket)
+        } else {            
+            this.rockets.push(rocket);
+        }
     }
 
     deleteRocket(rocket: Rocket) {
         let idx = this.rockets.indexOf(rocket);
         if (idx != -1) {
             this.rockets.splice(idx, 1);
-            if (this.selectedRocket === rocket) {
-                this.selectedRocket = null; 
-            }
         }
     }
 
@@ -88,7 +87,7 @@ export class Space {
 
     //#region Nebula
 
-    addNebula(nebula: Nebula) {
+    addOrChangeNebula(nebula: Nebula) {
         nebula.space = this;
         let oldNebula = this.nebulas.find(o => o.mother == nebula.mother)
         if (oldNebula) {

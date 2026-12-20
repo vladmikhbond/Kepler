@@ -223,21 +223,11 @@ export class Controller
             if (e.key == "Enter") {
                 const ps = getParams(doc.rocketParams);
                 const mother = this.space.selectedPlanet;
-                if (!mother) {
-                    // 
-                    return;
+                if (mother) {
+                    this.space.addOrChangeRocket(new Rocket(ps.v, mother, ps.st));
+                    takeFocusOff();
+                    this.view.draw();
                 }
-                const rocket = daughterOf(mother);
-                if (rocket) {
-                    // change
-                    if (ps.st) rocket.startTime = ps.st;
-                    if (ps.v)  rocket.v = ps.v;   
-                } else {
-                    // add a new rocket
-                    this.space.addRocket(new Rocket(ps.v, mother, ps.st));
-                }
-                takeFocusOff();
-                this.view.draw();
             }      
         });  
 
@@ -248,7 +238,7 @@ export class Controller
                 const mother = this.space.selectedPlanet;
                 if (mother) {
                     const ps = getParams(doc.nebulaParams);
-                    this.space.addNebula(new Nebula(ps.n, mother, ps.st));
+                    this.space.addOrChangeNebula(new Nebula(ps.n, mother, ps.st));
                 }
                 takeFocusOff();
                 this.view.draw();
