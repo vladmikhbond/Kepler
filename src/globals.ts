@@ -14,7 +14,7 @@ export const doc =
     info: <HTMLSpanElement>document.getElementById("info"),
     scaleRange: <HTMLSelectElement>document.getElementById("scaleRange"),
 
-    // params
+    // params input
     infoParams: <HTMLInputElement>(document.getElementById("infoParams")),
     planetParams: <HTMLInputElement>(document.getElementById("planetParams")),
     rocketParams: <HTMLInputElement>(document.getElementById("rocketParams")),
@@ -42,3 +42,4 @@ export function cursorPoint(event: MouseEvent): Point {
 export function takeFocusOff() {
     doc.canvas.focus();
 }
+

@@ -1,4 +1,3 @@
-
 export function getParams(el: HTMLInputElement)
 {
     try {
@@ -9,7 +8,6 @@ export function getParams(el: HTMLInputElement)
         return errMesage("Grammar error", el);
     }
 }
-
 
 
 function errMesage(mes: string, el: HTMLInputElement) {

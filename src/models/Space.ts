@@ -147,6 +147,5 @@ export class Space {
         return {x: ax, y: ay};
     }
 
-    
 }
 

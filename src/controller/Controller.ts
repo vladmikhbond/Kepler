@@ -5,6 +5,7 @@ import { Rocket } from "../models/Rocket.js";
 import { Space } from "../models/Space.js";
 import { TraceMode, View } from "../view/View.js";
 import { getParams} from "./params.js";
+import { deserializeSpace, serializeSpace } from "../data.js";
 
 export enum TimeMode {Stop, Play};
 export enum CreateMode {Info, Planet, Rocket, Nebula};
@@ -14,10 +15,9 @@ export class Controller
 {
     space: Space;
     view: View;
+
     private _timer = 0;   // base field for timeMode property
-
     private _createMode = CreateMode.Planet;
-
     private _mousePos = new Point(0, 0);     // do not delete this
 
     set timeMode(v: TimeMode) {
@@ -34,7 +34,6 @@ export class Controller
     get timeMode(): TimeMode {
         return this._timer ? TimeMode.Play : TimeMode.Stop;
     }
-
 
     set createMode(value: CreateMode) 
     {
@@ -69,7 +68,6 @@ export class Controller
         return this._createMode;
     }
 
-
     constructor(space: Space, view: View) {
         this.space = space;
         this.view = view;
@@ -99,7 +97,7 @@ export class Controller
     addEventHandlers() 
     {
         // ----------------------- inner functions -----------------------------
-        const daughterOf = (mother: Planet) => this.space.rockets.find(r => r.mother == mother);
+        // const daughterOf = (mother: Planet) => this.space.rockets.find(r => r.mother == mother);
         // ---------------------------------------------------------------------
 
         // Start-stop the model time
@@ -253,15 +251,20 @@ export class Controller
     }
 
     // повертає серіалізовану модель у вигляді рядку JSON
-    getCurrentModelAsJson(): string {
-        return "" // sceneToJson(this.space);
+    getCurrentModelAsJson(): string {  
+        return serializeSpace(this.space);
     }
 
     // оновлює модель з рядку JSON
     setCurrentModelWithJson(jsonStr: string ) {
-        // restoreSceneFromJson(jsonStr, this.space);
-        this.timeMode = TimeMode.Stop;
-        this.view.draw();    
+        const space = deserializeSpace(jsonStr);
+        if (space) {
+            this.space = space;
+            this.timeMode = TimeMode.Stop;
+            this.view.draw();    
+        } else {
+            console.error("Cannot desrialize JSON");
+        }
     }
 
     addDataHandlers() 
