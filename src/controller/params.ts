@@ -1,5 +1,6 @@
 export function getParams(el: HTMLInputElement)
 {
+    el.style.backgroundColor = "";
     try {
         return (new Function("", 
             `return {${el.value}};`

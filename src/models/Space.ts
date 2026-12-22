@@ -139,7 +139,7 @@ export class Space {
         // start of nebulas
         for (let nebula of this.nebulas) {
             if (nebula.startTime == glo.time) {
-                nebula.start();
+                nebula.start(100, 0.5, "polar");
             } 
         }
         
