@@ -106,17 +106,44 @@ export class Space {
 
     //#endregion Rocket
 
+    elimPlanet() {
+        
+        for (let i = 0; i < this.planets.length - 1; i++) {
+            let p1 = this.planets[i];
+            for (let j = i + 1; j < this.planets.length; j++) {
+                let p2 = this.planets[j];
+                const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+                if (dist < p1.r + p2.r) {
+                    if (p1.m < p2.m)  {
+                        [p1, p2] = [p2, p1];
+                    }
+                    // p1 eliminate p2
+                    let mm = p1.m + p2.m;
+                    p1.r *= Math.sqrt(mm / p1.m);
+                    p1.vx = (p1.m * p1.vx + p2.m * p2.vx) / mm;
+                    p1.vy = (p1.m * p1.vy + p2.m * p2.vy) / mm;
+                    p1.m = mm;
+                    
+                    this.deletePlanet(p2);
+                    // delene a one planet omly!
+                    return;
+                }
+            }
+        }   
+    }
 
     step() {
+        
+        this.elimPlanet();
 
-        // nebulas
+        // start of nebulas
         for (let nebula of this.nebulas) {
             if (nebula.startTime == glo.time) {
                 nebula.start();
             } 
         }
         
-        // rockets
+        // step and start of rockets
         for (let rocket of this.rockets) {
             if (rocket.startTime == glo.time) {
                 rocket.start();
@@ -125,23 +152,23 @@ export class Space {
             rocket.step(a.x, a.y);
         }
 
-        // planets
+        // step of planets
         for (let p of this.planets) {
-            let ex = p.m ? p : (p as Rocket).mother 
-            let a = this.accelAtPoint(p, ex);
+            let a = this.accelAtPoint(p, p);
             p.step(a.x, a.y);
         }   
     }
 
-    // Прискорення, яке створюють в точці p всі планети, за викл. заданої 
+    // Прискорення, яке створюють в точці p всі планети, за викл. додаткової 
     //
-    accelAtPoint(p: Point, exPlanet: Planet) {
+    accelAtPoint(p: Point, extraPlanet: Planet) {
         let ax = 0, ay = 0;
         for (const planet of this.planets) {
-            if (planet !== exPlanet) {             
-                let dist = Math.hypot(exPlanet.x - planet.x, exPlanet.y - planet.y);
-                ax += Planet.G * planet.m * (planet.x - p.x) / dist**3;
-                ay += Planet.G * planet.m * (planet.y - p.y) / dist**3;     
+            if (planet !== extraPlanet) {             
+                const dist = Math.hypot(extraPlanet.x - planet.x, extraPlanet.y - planet.y);
+                const t = Planet.G * planet.m / dist**3;
+                ax += t * (planet.x - p.x);
+                ay += t * (planet.y - p.y);     
             }
         }
         return {x: ax, y: ay};
