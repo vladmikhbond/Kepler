@@ -1,5 +1,4 @@
 import { Planet } from "./Planet.js";
-import { glo, Point } from "../globals.js"; 
 import { Space } from "./Space.js";
 
 //
@@ -8,31 +7,37 @@ export class Nebula {
         startTime: number           // час старту
         n: number
         space: Space | null = null
+        nebulaR: number             // радіус туманності 
+        veloK: number               // пропорція напрямів обертання
+        distr: string               // геометричний розподіл
         
-        constructor(n: number, mother: Planet, startTime: number) {   
+        constructor(n: number, mother: Planet, startTime: number, nebulaR=200, veloK=0.5, distr="polar") {   
             this.n = n    
             this.mother = mother;
             this.startTime = startTime;
+            this.nebulaR = nebulaR;
+            this.veloK = veloK;
+            this.distr = distr;
         }
 
 
-        start(nebulaR: number, veloK: number, distr: string)
+        start()
         {    
             let n = this.n
             let proto = this.mother
             let space = this.space;
 
-            let pieces = Nebula.splitOnPieces(n, nebulaR, proto, distr);
+            let pieces = Nebula.splitOnPieces(n, this.nebulaR, proto, this.distr);
 
             // set init velocities
-            let accels = Nebula.calcAccelerate(proto.m, nebulaR, distr);
+            let accels = Nebula.calcAccelerate(proto.m, this.nebulaR, this.distr);
 
             for (let piece of pieces) {            
                 let r = Math.sqrt(piece.x**2 + piece.y**2);
                 let v = Math.sqrt(accels[r|0] * r);
                 let angle = Math.atan2(piece.y, piece.x) + Math.PI / 2;
 
-                let dir = Math.random() > veloK ? 1 : -1;                           
+                let dir = Math.random() > this.veloK ? 1 : -1;                           
                 piece.vx = dir * v * (Math.cos(angle)); 
                 piece.vy = dir * v * (Math.sin(angle)); 
             }
@@ -137,7 +142,7 @@ export class Nebula {
     static splitOnPieces(n: number, nebulaR: number, proto: Planet, distr: string): Array<Planet> {
         let pieces: Array<Planet> = [];
         let m = proto.m / n;
-        let r = 5   //proto.r / n**0.5;
+        let r = proto.r / n**0.5;
         
         if (distr === 'polar') {
             // Розподіл рівномірний по куту (від 0 до 2PI) і по відстані (від 0 до nebulaR)         

@@ -115,7 +115,7 @@ export class Space {
             for (let j = i + 1; j < this.planets.length; j++) {
                 let p2 = this.planets[j];
                 const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-                if (dist < p1.r + p2.r ) {
+                if (dist < p1.r + p2.r + 5) {
                     if (p1.m < p2.m)  {
                         [p1, p2] = [p2, p1];
                     }
@@ -141,7 +141,7 @@ export class Space {
         // start of nebulas
         for (let nebula of this.nebulas) {
             if (nebula.startTime == glo.time) {
-                nebula.start(100, 0.5, "polar");
+                nebula.start(); 
             } 
         }
         

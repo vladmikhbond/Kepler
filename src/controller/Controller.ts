@@ -227,7 +227,7 @@ export class Controller
             }      
         });  
 
-        // Rocket params keydown
+        // Nebula params keydown
         doc.nebulaParams.addEventListener("keydown", (e: KeyboardEvent) => 
         {   
             if (e.key == "Enter") {
@@ -240,7 +240,6 @@ export class Controller
                 this.view.draw();
             }      
         });  
-
 
     }
 
