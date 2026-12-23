@@ -110,6 +110,16 @@ export class Space {
     //#endregion Rocket
 
     elimPlanet() {
+        const eats = (p1: Planet, p2: Planet) => {
+            // p1 eliminate p2
+            let mm = p1.m + p2.m;
+            p1.r *= Math.sqrt(mm / p1.m);
+            p1.vx = (p1.m * p1.vx + p2.m * p2.vx) / mm;
+            p1.vy = (p1.m * p1.vy + p2.m * p2.vy) / mm;
+            p1.m = mm;
+            this.deletePlanet(p2);
+        }
+
         const D = 5
         for (let i = 0; i < this.planets.length - 1; i++) {
             let p1 = this.planets[i];
@@ -117,19 +127,13 @@ export class Space {
                 let p2 = this.planets[j];
                 const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
                 if (dist < p1.r + p2.r + D) {
-                    if (p1.m < p2.m)  {
-                        [p1, p2] = [p2, p1];
+                    if (p1.m > p2.m)  {
+                        eats(p1, p2);
+                        j++;
+                    } else {
+                        eats(p2, p1);
+                        i++;
                     }
-                    // p1 eliminate p2
-                    let mm = p1.m + p2.m;
-                    p1.r *= Math.sqrt(mm / p1.m);
-                    p1.vx = (p1.m * p1.vx + p2.m * p2.vx) / mm;
-                    p1.vy = (p1.m * p1.vy + p2.m * p2.vy) / mm;
-                    p1.m = mm;
-                    
-                    this.deletePlanet(p2);
-                    // delene a one planet omly!
-                    return;
                 }
             }
         }   
