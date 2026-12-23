@@ -15,14 +15,6 @@ export class Nebula {
             this.startTime = startTime;
         }
 
-        // start() {
-        //     for (let i = 0; i < this.n; i++) {
-        //         const x = Math.random() * 100 + this.mother.x;
-        //         const y = Math.random() * 100 + this.mother.y;
-        //         this.space?.addPlanet(new Planet(x, y, 0, 0, 1, 1, this.mother.color));
-        //     }  
-        //     this.space?.deletePlanet(this.mother);          
-        // }
 
         start(nebulaR: number, veloK: number, distr: string)
         {    
@@ -145,7 +137,7 @@ export class Nebula {
     static splitOnPieces(n: number, nebulaR: number, proto: Planet, distr: string): Array<Planet> {
         let pieces: Array<Planet> = [];
         let m = proto.m / n;
-        let r = proto.r / n**0.5;
+        let r = 5   //proto.r / n**0.5;
         
         if (distr === 'polar') {
             // Розподіл рівномірний по куту (від 0 до 2PI) і по відстані (від 0 до nebulaR)         

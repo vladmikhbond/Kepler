@@ -89,17 +89,11 @@ export class Controller
         this.space.step()
         this.view.draw();
         // time indicator
-        if (glo.time % 10 === 0) {
-            this.view.showTime();
-        }
+        this.view.showTime(); 
     }
 
     addEventHandlers() 
     {
-        // ----------------------- inner functions -----------------------------
-        // const daughterOf = (mother: Planet) => this.space.rockets.find(r => r.mother == mother);
-        // ---------------------------------------------------------------------
-
         // Start-stop the model time
         doc.runButton.addEventListener("click", () => 
         {
@@ -261,7 +255,9 @@ export class Controller
         if (space) {
             Object.assign(this.space, space);
             this.timeMode = TimeMode.Stop;
-            this.view.draw();    
+            glo.time = 0;
+            this.view.draw();
+            this.view.showTime();    
         } else {
             console.error("Cannot desrialize JSON");
         }
@@ -305,7 +301,7 @@ export class Controller
             if (val) {
                 this.setCurrentModelWithJson(val);
             } else {
-                alert("No script");
+                alert("This scene is not in the repository.");
             }
         });     
  
