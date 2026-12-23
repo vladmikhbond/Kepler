@@ -110,13 +110,13 @@ export class Space {
     //#endregion Rocket
 
     elimPlanet() {
-        
+        const D = 5
         for (let i = 0; i < this.planets.length - 1; i++) {
             let p1 = this.planets[i];
             for (let j = i + 1; j < this.planets.length; j++) {
                 let p2 = this.planets[j];
                 const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-                if (dist < p1.r + p2.r + 5) {
+                if (dist < p1.r + p2.r + D) {
                     if (p1.m < p2.m)  {
                         [p1, p2] = [p2, p1];
                     }
