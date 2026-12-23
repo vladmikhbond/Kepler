@@ -32,6 +32,8 @@ export class Space {
     deletePlanet(p: Planet) {
         let idx = this.planets.indexOf(p);
         if (idx != -1) {
+            this.deleteRocket(p);
+            this.deleteNebula(p);
             this.planets.splice(idx, 1);
             if (this.selectedPlanet === p) {
                 this.selectedPlanet = null; 
@@ -113,7 +115,7 @@ export class Space {
             for (let j = i + 1; j < this.planets.length; j++) {
                 let p2 = this.planets[j];
                 const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-                if (dist < p1.r + p2.r) {
+                if (dist < p1.r + p2.r ) {
                     if (p1.m < p2.m)  {
                         [p1, p2] = [p2, p1];
                     }

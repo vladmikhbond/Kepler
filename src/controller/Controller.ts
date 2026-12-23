@@ -209,10 +209,10 @@ export class Controller
                 const ps = getParams(doc.planetParams);
                 const planet = this.space.selectedPlanet;
                 if (planet) {
-                    if (ps.m) planet.m = ps.m;
-                    if (ps.vx) planet.vx = ps.vx;
-                    if (ps.vy) planet.vy = ps.vy;
-                    if (ps.color) planet.color = ps.color;
+                    if (ps.m != undefined ) planet.m = ps.m;
+                    if (ps.vx != undefined ) planet.vx = ps.vx;
+                    if (ps.vy != undefined) planet.vy = ps.vy;
+                    if (ps.color != undefined ) planet.color = ps.color;
                 }
                 takeFocusOff();
                 this.view.draw();

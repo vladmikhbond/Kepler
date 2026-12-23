@@ -15,7 +15,7 @@ space.addOrChangeRocket(new Rocket(3, space.planets[0], 5));
 space.addOrChangeNebula(new Nebula(1000, space.planets[1], 5));
 
 let ser = serializeSpace(space)
-console.log(ser)
+// console.log(ser)
 let space1 = deserializeSpace(ser)!;
 
 

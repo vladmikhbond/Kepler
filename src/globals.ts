@@ -2,7 +2,7 @@ export const glo =
 {
     INTERVAL: 10,
     time: 0,         // time in ticks   
-    Kvelo: 100,      // for velocity drawing
+    Kvelo: 25,      // for velocity drawing
 }
 
 export const doc = 
