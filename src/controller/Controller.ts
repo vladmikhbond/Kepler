@@ -234,7 +234,10 @@ export class Controller
                 const mother = this.space.selectedPlanet;
                 if (mother) {
                     const ps = getParams(doc.nebulaParams);
-                    this.space.addOrChangeNebula(new Nebula(ps.n, mother, ps.st));
+                    if (ps) {
+                        this.space.addOrChangeNebula(
+                            new Nebula(ps.n, mother, ps.st, ps.nebulaR, ps.veloK, ps.distr));
+                    }
                 }
                 takeFocusOff();
                 this.view.draw();

@@ -25,7 +25,14 @@ interface SpaceData {
     activePlanets: number[];
     selectedPlanet: number | null;
     rockets: Array<PlanetData & { v: number; startTime: number; mother: number }>;
-    nebulas: Array<{ n: number; startTime: number; mother: number }>;
+    nebulas: Array<{
+        n: number;
+        startTime: number;
+        mother: number;
+        nebulaR?: number;
+        veloK?: number;
+        distr?: string;
+    }>;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -86,6 +93,9 @@ function serializeSpace(space: Space): string {
         n: nebula.n,
         startTime: nebula.startTime,
         mother: getPlanetIndex(nebula.mother),
+        nebulaR: nebula.nebulaR,
+        veloK: nebula.veloK,
+        distr: nebula.distr,
     }));
 
     return JSON.stringify({
@@ -139,7 +149,10 @@ function deserializeSpace(jsonStr: string): Space  | null {
         isRecord(nebula) &&
         isFiniteNumber(nebula.n) &&
         isFiniteNumber(nebula.startTime) &&
-        isValidIndex(nebula.mother, stateCount));
+        isValidIndex(nebula.mother, stateCount) &&
+        (nebula.nebulaR === undefined || isFiniteNumber(nebula.nebulaR)) &&
+        (nebula.veloK === undefined || isFiniteNumber(nebula.veloK)) &&
+        (nebula.distr === undefined || typeof nebula.distr === "string"));
     if (!rocketsValid || !nebulasValid) {
         return null;
     }
@@ -161,7 +174,13 @@ function deserializeSpace(jsonStr: string): Space  | null {
         return rocket;
     });
     space.nebulas = (value.nebulas as SpaceData["nebulas"]).map(data => {
-        const nebula = new Nebula(data.n, planets[data.mother], data.startTime);
+        const nebula = new Nebula(
+            data.n,
+            planets[data.mother],
+            data.startTime,
+            data.nebulaR,
+            data.veloK,
+            data.distr);
         nebula.space = space;
         return nebula;
     });
