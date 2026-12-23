@@ -110,6 +110,7 @@ export class Space {
     //#endregion Rocket
 
     elimPlanet() {
+        
         const eats = (p1: Planet, p2: Planet) => {
             // p1 eliminate p2
             let mm = p1.m + p2.m;
