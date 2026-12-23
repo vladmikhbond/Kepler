@@ -259,7 +259,7 @@ export class Controller
     setCurrentModelWithJson(jsonStr: string ) {
         const space = deserializeSpace(jsonStr);
         if (space) {
-            this.space = space;
+            Object.assign(this.space, space);
             this.timeMode = TimeMode.Stop;
             this.view.draw();    
         } else {
@@ -269,67 +269,66 @@ export class Controller
 
     addDataHandlers() 
     {
-//         const sceneSelect = <HTMLSelectElement>document.getElementById("sceneSelect");
-//         const sceneName = <HTMLInputElement>document.getElementById("sceneName");
-//         const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
-//         const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
+        const sceneSelect = <HTMLSelectElement>document.getElementById("sceneSelect");
+        const sceneName = <HTMLInputElement>document.getElementById("sceneName");
+        const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
+        const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
 
-//         function fillSavedSelect() {
-//             const keys = Object.keys(localStorage);
-//             keys.sort();
-//             sceneSelect.innerHTML = "";
-//             // Add options to savedSelect element. One option for every key.
-//             keys.forEach((key) => {
-//                 const option = document.createElement("option");
-//                 option.value = key;
-//                 option.textContent = key;
-//                 sceneSelect.appendChild(option);
-//             });
-//         }
+        function fillSavedSelect() {
+            const keys = Object.keys(localStorage);
+            keys.sort();
+            sceneSelect.innerHTML = "";
+            // Add options to savedSelect element. One option for every key.
+            keys.forEach((key) => {
+                const option = document.createElement("option");
+                option.value = key;
+                option.textContent = key;
+                sceneSelect.appendChild(option);
+            });
+        }
 
-//         // Зберегти сцену в базі даних
-//         //
-//         saveSceneButton.addEventListener("click", () => {
-//             if (!sceneName.value) 
-//                 return;
-//             const script = this.getCurrentModelAsJson();          
-//             localStorage.setItem(sceneName.value, script);
-//             fillSavedSelect();
-//         });
+        // Зберегти сцену в базі даних
+        //
+        saveSceneButton.addEventListener("click", () => {
+            if (!sceneName.value) 
+                return;
+            const script = this.getCurrentModelAsJson();          
+            localStorage.setItem(sceneName.value, script);
+            fillSavedSelect();
+        });
         
-//         // Завантажити сцену з бази даних
-//         // 
-//         sceneSelect.addEventListener("click",   () => {
-//             let key = sceneSelect.selectedOptions[0].value;
-//             const val = localStorage.getItem(key);
-//             if (val) {
-//                 this.setCurrentModelWithJson(val);
-//             } else {
-//                 alert("No script");
-//             }
-//         });     
+        // Завантажити сцену з бази даних
+        // 
+        sceneSelect.addEventListener("click",   () => {
+            let key = sceneSelect.selectedOptions[0].value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                this.setCurrentModelWithJson(val);
+            } else {
+                alert("No script");
+            }
+        });     
  
-//         // Видалити сцену з бази даних
-//         //
-//         removeSceneButton.addEventListener("click", () => {
-//             let key = sceneName.value;
-//             const val = localStorage.getItem(key);
-//             if (val) {
-//                 localStorage.removeItem(key);
-//                 fillSavedSelect();
-//                 // Show the first scene
-//                 if (sceneSelect.options.length > 0) {
-//                     sceneSelect.dispatchEvent(new Event("change"));
-//                 }
-//             }
+        // Видалити сцену з бази даних
+        //
+        removeSceneButton.addEventListener("click", () => {
+            let key = sceneName.value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                localStorage.removeItem(key);
+                fillSavedSelect();
+                // Show the first scene
+                if (sceneSelect.options.length > 0) {
+                    sceneSelect.dispatchEvent(new Event("change"));
+                }
+            }
 
-//         });
+        });
 
-//         fillSavedSelect();
-//         this.view.draw();
+        fillSavedSelect();
+        this.view.draw();
 
     }
-    
 
     setPlanetHandlers() 
     {
