@@ -20,6 +20,7 @@ export class Space {
         this.planets = [];
         this.selectedPlanet = null;
         this.rockets = [];
+        this.nebulas = [];
     }
 
     //#region Planet 

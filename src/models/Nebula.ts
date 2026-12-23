@@ -2,10 +2,11 @@ import { Planet } from "./Planet.js";
 import { Space } from "./Space.js";
 
 //
-export class Nebula {
+export class Nebula 
+{
         mother: Planet              // материнська планета 
         startTime: number           // час старту
-        n: number
+        n: number                   // кількість чсток
         space: Space | null = null
         nebulaR: number             // радіус туманності 
         veloK: number               // пропорція напрямів обертання
