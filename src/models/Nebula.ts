@@ -1,3 +1,4 @@
+import { glo } from "../globals.js";
 import { Planet } from "./Planet.js";
 import { Space } from "./Space.js";
 
@@ -39,8 +40,8 @@ export class Nebula
                 let angle = Math.atan2(piece.y, piece.x) + Math.PI / 2;
 
                 let dir = Math.random() > this.veloK ? 1 : -1;                           
-                piece.vx = dir * v * (Math.cos(angle)); 
-                piece.vy = dir * v * (Math.sin(angle)); 
+                piece.vx = dir * v * (Math.cos(angle));
+                piece.vy = dir * v * (Math.sin(angle));
             }
 
             // find center of mass
@@ -104,7 +105,7 @@ export class Nebula
                 } 
             } 
             const dm = M / n**2;    // тут dm збільшено вдвічі
-            force *= dm * Planet.G;
+            force *= dm * glo.G;
 
             // NOTE: negative values are forbidden (they are possible when n is too small)
             return force > 0 ? force : 0;
@@ -132,7 +133,7 @@ export class Nebula
                 } 
             } 
             const dm = (M / n**2) * (4 / Math.PI);    // тут dm збільшено вдвічі
-            force *= dm * Planet.G;
+            force *= dm * glo.G;
 
             // NOTE: negative values are forbidden (they are possible when n is too small)
             return force > 0 ? force : 0;

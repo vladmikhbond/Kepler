@@ -1,8 +1,6 @@
 // Тіло помітної маси
 //
 export class Planet   {
-    static G = 1    // стала гравітації Ньютона
-
     x: number
     y: number
     vx: number

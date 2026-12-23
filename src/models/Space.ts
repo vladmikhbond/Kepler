@@ -169,7 +169,7 @@ export class Space {
         for (const p of this.planets) {
             if (p !== extraPlanet) {             
                 const dist = Math.hypot(planet.x - p.x, planet.y - p.y);
-                const t = Planet.G * p.m / dist**3;
+                const t = glo.G * p.m / dist**3;
                 ax += t * (p.x - planet.x);
                 ay += t * (p.y - planet.y);     
             }

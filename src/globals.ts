@@ -1,5 +1,6 @@
 export const glo = 
 {
+    G: 0.5,    // стала гравітації Ньютона
     INTERVAL: 10,
     time: 0,         // time in ticks   
     Kvelo: 25,      // for velocity drawing
