@@ -163,14 +163,14 @@ export class Space {
 
     // Прискорення, яке створюють в точці p всі планети, за викл. додаткової 
     //
-    accelAtPoint(p: Point, extraPlanet: Planet) {
+    accelAtPoint(planet: Point, extraPlanet: Planet) {
         let ax = 0, ay = 0;
-        for (const planet of this.planets) {
-            if (planet !== extraPlanet) {             
-                const dist = Math.hypot(extraPlanet.x - planet.x, extraPlanet.y - planet.y);
-                const t = Planet.G * planet.m / dist**3;
-                ax += t * (planet.x - p.x);
-                ay += t * (planet.y - p.y);     
+        for (const p of this.planets) {
+            if (p !== extraPlanet) {             
+                const dist = Math.hypot(planet.x - p.x, planet.y - p.y);
+                const t = Planet.G * p.m / dist**3;
+                ax += t * (p.x - planet.x);
+                ay += t * (p.y - planet.y);     
             }
         }
         return {x: ax, y: ay};

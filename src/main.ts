@@ -9,13 +9,16 @@ import { deserializeSpace, serializeSpace } from "./data.js";
 
 const space = new Space();
 //
+// space.addPlanet(new Planet(500, 500, 0, 0, 1000, 50, "orange"))
+// space.addPlanet(new Planet(800, 500, 0, 10, 1, 5, "blue"))
+//
 space.addPlanet(new Planet(100, 100, 1, 0, 100, 30, "red"))
 space.addPlanet(new Planet(500, 500, 0, 0, 100, 30, "blue"))
 space.addOrChangeRocket(new Rocket(3, space.planets[0], 5));
 space.addOrChangeNebula(new Nebula(1000, space.planets[1], 5));
 
 let ser = serializeSpace(space)
-// console.log(ser)
+
 let space1 = deserializeSpace(ser)!;
 
 
