@@ -421,7 +421,8 @@ export class Controller
         
           doc.canvas.onmousemove = (e) => {
               let a = this.space.accelAtPoint(new Point(e.offsetX, e.offsetY), null);
-              this.view.showInfo(`a={${a.x.toFixed(2)}, ${a.y.toFixed(2)}}`)
+              let aScalar = Math.hypot(a.x, a.y).toFixed(3); 
+              this.view.showInfo(`a=${aScalar} (${a.x.toFixed(1)}, ${a.y.toFixed(1)})`)
           }       
     }
 

@@ -41,6 +41,6 @@ export function cursorPoint(event: MouseEvent): Point {
  
 
 export function takeFocusOff() {
-    doc.canvas.focus();
+    doc.canvas.focus({ preventScroll: true });
 }
 

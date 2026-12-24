@@ -112,15 +112,18 @@ export class View
     drawTrace(p: Planet) {
         if (this.traceMode === TraceMode.Yes) {
             this.ctx2.save();
-            this.ctx2.strokeStyle = p.color;
-            this.transformation(doc.canvas2);
+            this.ctx2.strokeStyle = "gray";
+                    
             if (glo.time % 6 < 3) {
+                this.transformation(doc.canvas2);
+                this.ctx2.lineWidth = 2**View.SCALE;   
                 this.ctx2.beginPath();
                 this.ctx2.moveTo(p.x - p.vx, p.y - p.vy);
                 this.ctx2.lineTo(p.x, p.y);
                 this.ctx2.stroke();
+                this.ctx2.restore();
             }
-            this.ctx2.restore();
+            
         }
     } 
  
