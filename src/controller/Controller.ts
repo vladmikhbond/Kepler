@@ -18,7 +18,7 @@ export class Controller
 
     private _timer = 0;   // base field for timeMode property
     private _createMode = CreateMode.Planet;
-    private _mousePos = new Point(0, 0);     // do not delete this
+    private _mousePos = new Point(0, 0);     // do not delete this!
 
     set timeMode(v: TimeMode) {
         if (v == TimeMode.Play) {
