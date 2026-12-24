@@ -141,7 +141,7 @@ export class Space {
     }
 
     step() {
-        
+        // зіткнення  планет
         this.elimPlanet();
 
         // start of nebulas
@@ -156,8 +156,13 @@ export class Space {
             if (rocket.startTime == glo.time) {
                 rocket.start();
             }
-            let a = this.accelAtPoint(rocket, rocket.mother);
-            rocket.step(a.x, a.y);
+            let ap = this.accelAtPoint(rocket, rocket.mother);
+            // зіткнення  ракет
+            if (Math.hypot(ap.x, ap.y) > 0.1) {
+                this.deleteRocket(rocket.mother);
+                break;
+            }
+            rocket.step(ap.x, ap.y);
         }
 
         // step of planets
@@ -167,19 +172,25 @@ export class Space {
         }   
     }
 
-    // Прискорення, яке створюють в точці p всі планети, за викл. додаткової 
+    // Прискорення, яке створюють в точці всі планети, за викл. додаткової 
     //
-    accelAtPoint(planet: Point, extraPlanet: Planet | null) {
-        let ax = 0, ay = 0;
-        for (const p of this.planets) {
-            if (p !== extraPlanet) {             
-                const dist = Math.hypot(planet.x - p.x, planet.y - p.y);
-                const t = glo.G * p.m / dist**3;
-                ax += t * (p.x - planet.x);
-                ay += t * (p.y - planet.y);     
+    accelAtPoint(point: Point, extraPlanet: Planet | null) {
+        let ax = 0, ay = 0, aMax = 0, planetMax = null;
+
+        for (const planet of this.planets) {
+            if (planet !== extraPlanet) {             
+                const dist = Math.hypot(point.x - planet.x, point.y - planet.y);
+                const a = glo.G * planet.m / dist**2;
+                ax += a * (planet.x - point.x) / dist;
+                ay += a * (planet.y - point.y) / dist;
+                if (a > aMax) {
+                    aMax = a;
+                    planetMax = planet;
+                }     
             }
         }
-        return {x: ax, y: ay};
+
+        return {x: ax, y: ay, p: planetMax};
     }
 
 }

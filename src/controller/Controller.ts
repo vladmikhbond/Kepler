@@ -141,7 +141,7 @@ export class Controller
         // Scale
         //
         doc.scaleRange.addEventListener("change", (e) => {
-            View.SCALE = +(<HTMLInputElement>(e.target)).value;
+            glo.SCALE = +(<HTMLInputElement>(e.target)).value;
             this.view.clearTrace();
             this.view.draw();
         });  

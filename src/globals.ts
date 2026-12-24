@@ -1,9 +1,11 @@
 export const glo = 
 {
-    G: 0.5,    // стала гравітації Ньютона
-    INTERVAL: 10,
-    time: 0,         // time in ticks   
-    Kvelo: 25,      // for velocity drawing
+    G: 0.5,          // стала гравітації Ньютона
+    INTERVAL: 10,    // time interval between steps
+    time: 0,         // time in ticks  
+    
+    SCALE: 0,        // двійковий логарифм масштабу зображення на канвасі (0, 1, ...)
+    Kvelo: 25,       // for velocity drawing
 }
 
 export const doc = 

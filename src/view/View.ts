@@ -8,8 +8,6 @@ export enum TraceMode {No, Yes};
 
 export class View 
 {    
-    static SCALE = 0          // двійковий логарифм масштабу зображення на канвасі (0, 1, ...)
-
     private space: Space
     private ctx = doc.canvas.getContext("2d")!
     private ctx2 = doc.canvas2.getContext("2d")!
@@ -34,7 +32,7 @@ export class View
         const cx = canvas.width / 2;
         const cy = canvas.height / 2;
         ctx.translate(cx, cy);
-        let q = 2**-View.SCALE;
+        let q = 2**-glo.SCALE;
         ctx.scale(q, q);
         ctx.translate(-cx, -cy);
     }
@@ -113,17 +111,13 @@ export class View
         if (this.traceMode === TraceMode.Yes) {
             this.ctx2.save();
             this.ctx2.strokeStyle = "gray";
-                    
-            if (glo.time % 6 < 3) {
-                this.transformation(doc.canvas2);
-                this.ctx2.lineWidth = 2**View.SCALE;   
-                this.ctx2.beginPath();
-                this.ctx2.moveTo(p.x - p.vx, p.y - p.vy);
-                this.ctx2.lineTo(p.x, p.y);
-                this.ctx2.stroke();
-                this.ctx2.restore();
-            }
-            
+            this.transformation(doc.canvas2);
+            this.ctx2.lineWidth = 2**glo.SCALE; // постійна товщина траси  
+            this.ctx2.beginPath();
+            this.ctx2.moveTo(p.x - p.vx, p.y - p.vy);
+            this.ctx2.lineTo(p.x, p.y);
+            this.ctx2.stroke();
+            this.ctx2.restore();
         }
     } 
  
