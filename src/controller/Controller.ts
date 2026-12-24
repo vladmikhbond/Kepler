@@ -46,7 +46,8 @@ export class Controller
 
         // switch mouse handlers
         switch (value) {
-            case CreateMode.Info: 
+            case CreateMode.Info:
+                this.setInfoHandlers();
                 infoStyle.display = "inline"; 
                 break;
             case CreateMode.Planet:
@@ -54,7 +55,6 @@ export class Controller
                 planetStyle.display = "inline";
                 break;   
             case CreateMode.Rocket: 
-                this.setRocketHandlers();
                 rocketStyle.display = "inline"; 
                 break;
             case CreateMode.Nebula: 
@@ -141,7 +141,7 @@ export class Controller
         // Scale
         //
         doc.scaleRange.addEventListener("change", (e) => {
-            View.S = +(<HTMLInputElement>(e.target)).value;
+            View.SCALE = +(<HTMLInputElement>(e.target)).value;
             this.view.clearTrace();
             this.view.draw();
         });  
@@ -404,7 +404,9 @@ export class Controller
                 // create a new planet with params
                 if (r > 2) {
                     let ps = getParams(doc.planetParams);
-                    let newPlanet = new Planet(shift.x, shift.y, 0, 0, ps.m, r, ps.color);
+                    const K = 0.1
+                    let m = K * r * r | 0
+                    let newPlanet = new Planet(shift.x, shift.y, 0, 0, m, r, ps.color);
                     this.space.planets.push(newPlanet);
                     selectPlanet(newPlanet);
                 }
@@ -415,9 +417,12 @@ export class Controller
 
     }
 
-    setRocketHandlers() {
+    setInfoHandlers() {
         
-                
+          doc.canvas.onmousemove = (e) => {
+              let a = this.space.accelAtPoint(new Point(e.offsetX, e.offsetY), null);
+              this.view.showInfo(`a={${a.x.toFixed(2)}, ${a.y.toFixed(2)}}`)
+          }       
     }
 
     setModelSize(h: number, w: number) {
@@ -429,8 +434,6 @@ export class Controller
         doc.canvas2.width = w;
         this.view.draw();
     }
-
-
 
 
 }

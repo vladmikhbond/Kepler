@@ -18,7 +18,7 @@ space.addOrChangeRocket(new Rocket(3, space.planets[0], 5));
 space.addOrChangeNebula(new Nebula(300, space.planets[1], 5, 300, 0, "polar"));
 
 let ser = serializeSpace(space)
-console.log(ser)
+
 
 let space1 = deserializeSpace(ser)!;
 

@@ -8,7 +8,7 @@ export enum TraceMode {No, Yes};
 
 export class View 
 {    
-    static S = 1          // scale
+    static SCALE = 0          // двійковий логарифм масштабу зображення на канвасі (0, 1, ...)
 
     private space: Space
     private ctx = doc.canvas.getContext("2d")!
@@ -25,16 +25,21 @@ export class View
         this.ctx2.clearRect(0, 0, doc.canvas2.width, doc.canvas2.height);
     }
 
+    /**
+     * Трансформація канвасу при масштабуванні.
+     * @param canvas Канвас, який потрібно трансформувати.
+     */
     transformation(canvas: HTMLCanvasElement) {
         const ctx = canvas.getContext("2d")!
         const cx = canvas.width / 2;
         const cy = canvas.height / 2;
         ctx.translate(cx, cy);
-        let q = 2**-View.S;
+        let q = 2**-View.SCALE;
         ctx.scale(q, q);
         ctx.translate(-cx, -cy);
     }
-
+    
+    
     draw() {
         this.ctx.clearRect(0, 0, doc.canvas.width, doc.canvas.height);
 
@@ -138,5 +143,9 @@ export class View
     // --------------------------- DOM --------------------------
     showTime() {        
         doc.info.innerHTML = `T=${glo.time}`;
+    }
+
+    showInfo(s: string) {        
+        doc.info.innerHTML = s;
     }   
 }
