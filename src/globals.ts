@@ -46,3 +46,10 @@ export function takeFocusOff() {
     doc.canvas.focus({ preventScroll: true });
 }
 
+//----------------------------------------------------------
+export function anime(x: number, y: number) {
+    const ctx = doc.canvas.getContext("2d")!
+    for(let t = 0; t<10; t++) {
+        setTimeout(() =>{ctx.fillRect(x, y, 10*t, 10*t)}, t*100);
+    }
+}

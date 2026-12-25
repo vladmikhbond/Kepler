@@ -144,5 +144,7 @@ export class View
 
     showInfo(s: string) {        
         doc.info.innerHTML = s;
-    }   
+    } 
+    
+
 }

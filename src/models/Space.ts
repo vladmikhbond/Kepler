@@ -11,10 +11,6 @@ export class Space {
     nebulas: Nebula[] = []
 
     selectedPlanet: Planet | null = null
-    
-    // constructor() {
-    //     this.clear()
-    // }
 
     clear() {
         this.planets = [];
@@ -86,6 +82,8 @@ export class Space {
         if (idx != -1) this.rockets.splice(idx, 1);
     }
 
+
+
     //#endregion Rocket
 
     //#region Nebula
@@ -140,9 +138,27 @@ export class Space {
         }   
     }
 
+    elimRocket() {
+
+        const D = 2
+        for (let i = 0; i < this.rockets.length; i++) {
+            let r = this.rockets[i];
+            for (let p of this.planets) {
+                if (p == r.mother)
+                    continue;
+                const dist = Math.hypot(r.x - p.x, r.y - p.y);
+                if (dist < p.r + D) {
+                    this.rockets.splice(i, 1);
+                    i++;
+                }
+            }
+        }   
+    }
+
     step() {
-        // зіткнення  планет
+        // поглинання планет
         this.elimPlanet();
+        this.elimRocket();
 
         // start of nebulas
         for (let nebula of this.nebulas) {
@@ -158,10 +174,10 @@ export class Space {
             }
             let ap = this.accelAtPoint(rocket, rocket.mother);
             // зіткнення  ракет
-            if (Math.hypot(ap.x, ap.y) > 0.1) {
-                this.deleteRocket(rocket.mother);
-                break;
-            }
+            // if (Math.hypot(ap.x, ap.y) > 0.1) {
+            //     this.deleteRocket(rocket.mother);
+            //     break;
+            // }
             rocket.step(ap.x, ap.y);
         }
 
