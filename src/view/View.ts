@@ -57,11 +57,12 @@ export class View
         const ctx = this.ctx;
         ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
         ctx.strokeStyle = ctx.fillStyle = p.color;
+
+        // If planet is hot its radius is vibrating 
+        let dr =  p.hot * (-1)**(glo.time/5 |0)
+
         ctx.beginPath();
-
-        let r = p.r + p.hot * (-1)**(glo.time/5 |0)
-        ctx.arc(p.x, p.y, r, 0, 2*Math.PI);
-
+        ctx.arc(p.x, p.y, p.r + dr, 0, 2*Math.PI);
         if (this.prettyMode == PrettyMode.Beauty) {
             ctx.fill();
         } 

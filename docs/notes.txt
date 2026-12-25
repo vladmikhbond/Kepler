@@ -1,21 +1,7 @@
 TODO
-
-аніме при зіткненні 
-
+аніме при зіткненні ракети
 
 стабілізація туманості
 
-
-    rocketAnime(x: number, y: number) {
-        for (let i = 0; i < 12; i++) {
-            let alpha = Math.random() * 2 * Math.PI;
-            let v =  Math.random() + 0.5;
-            let vx = v * Math.cos(alpha);
-            let vy = v * Math.sin(alpha);
-            
-            let p = new Planet(x + 5 * vx, y + 5 * vy, vx, vy, 0.1, 2, "red")
-            this.planets.push(p);
-        }
-    }
 
 
