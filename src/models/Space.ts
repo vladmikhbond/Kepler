@@ -116,6 +116,7 @@ export class Space {
             p1.vx = (p1.m * p1.vx + p2.m * p2.vx) / mm;
             p1.vy = (p1.m * p1.vy + p2.m * p2.vy) / mm;
             p1.m = mm;
+            p1.hot = Math.sqrt(p2.m)
             this.deletePlanet(p2);
         }
 
@@ -139,7 +140,6 @@ export class Space {
     }
 
     elimRocket() {
-
         const D = 2
         for (let i = 0; i < this.rockets.length; i++) {
             let r = this.rockets[i];

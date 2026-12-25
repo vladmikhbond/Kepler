@@ -7,7 +7,8 @@ export class Planet   {
     vy: number
     m: number
     r: number
-    color: string;
+    color: string
+    hot = 0         // возбужденное состояние
     
     constructor(x:number, y:number, vx:number, vy:number, m:number, r:number, color: string) {       
         this.x = x;
@@ -27,6 +28,8 @@ export class Planet   {
                 
         this.x += this.vx;
         this.y += this.vy;
+
+        this.hot = this.hot > 0 ? this.hot - 0.1 : 0; 
     }
 
 }
