@@ -47,9 +47,16 @@ export function takeFocusOff() {
 }
 
 //----------------------------------------------------------
-export function anime(x: number, y: number) {
+export function splashAnime(x: number, y: number) {
     const ctx = doc.canvas.getContext("2d")!
+     
     for(let t = 0; t<10; t++) {
-        setTimeout(() =>{ctx.fillRect(x, y, 10*t, 10*t)}, t*100);
+        setTimeout(() =>{
+            let r = t * 2;
+            ctx.beginPath();
+            ctx.fillStyle = t % 2 ? "red" : "yellow";
+            ctx.arc(x + r, y, r, 0, 2*Math.PI);
+            ctx.fill()
+        }, t*10);
     }
 }

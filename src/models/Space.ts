@@ -1,4 +1,4 @@
-import { glo, Point } from "../globals.js"; 
+import { glo, Point, splashAnime } from "../globals.js"; 
 import { Nebula } from "./Nebula.js";
 
 import {Planet} from "./Planet.js";
@@ -142,14 +142,15 @@ export class Space {
     elimRocket() {
         const D = 2
         for (let i = 0; i < this.rockets.length; i++) {
-            let r = this.rockets[i];
-            for (let p of this.planets) {
-                if (p == r.mother)
+            let ro = this.rockets[i];
+            for (let pl of this.planets) {
+                if (pl == ro.mother)
                     continue;
-                const dist = Math.hypot(r.x - p.x, r.y - p.y);
-                if (dist < p.r + D) {
+                const dist = Math.hypot(ro.x - pl.x, ro.y - pl.y);
+                if (dist < pl.r + D) {
                     this.rockets.splice(i, 1);
                     i++;
+                    splashAnime(ro.x, ro.y);
                 }
             }
         }   
