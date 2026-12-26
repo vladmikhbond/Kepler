@@ -143,9 +143,17 @@ export class Space {
         const D = 2
         for (let i = 0; i < this.rockets.length; i++) {
             let ro = this.rockets[i];
+            if (!ro.isFlying) 
+                continue;
             for (let pl of this.planets) {
-                if (pl == ro.mother)
+                // if (pl == ro.mother)
+                //     continue;
+
+                let dx = pl.x - ro.x, dy = pl.y - ro.y;
+                let dvx = pl.vx - ro.vx, dvy = pl.vy - ro.vy;
+                if (dx * dvx + dy * dvy >= 0) // > 0 - точки віддаляються
                     continue;
+    
                 const dist = Math.hypot(ro.x - pl.x, ro.y - pl.y);
                 if (dist < pl.r + D) {
                     this.rockets.splice(i, 1);

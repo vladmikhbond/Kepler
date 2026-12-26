@@ -20,6 +20,25 @@ export class Controller
     private _createMode = CreateMode.Planet;
     private _mousePos = new Point(0, 0);     // do not delete this!
 
+    constructor(space: Space, view: View) {
+        this.space = space;
+        this.view = view;
+        
+        // set UI    
+        this.timeMode = TimeMode.Stop;
+        this.createMode = CreateMode.Planet;
+        const ps = getParams(doc.infoParams);
+        this.setModelSize(ps.h, ps.w);
+        //
+        this.addEventHandlers();
+        this.addDataHandlers() 
+        //
+        doc.scaleRange.dispatchEvent(new Event("change"));
+    }
+
+
+
+
     set timeMode(v: TimeMode) {
         if (v == TimeMode.Play) {
             this._timer = setInterval(() => {
@@ -68,22 +87,6 @@ export class Controller
         return this._createMode;
     }
 
-    constructor(space: Space, view: View) {
-        this.space = space;
-        this.view = view;
-        
-        // set UI    
-        this.timeMode = TimeMode.Stop;
-        this.createMode = CreateMode.Planet;
-        const ps = getParams(doc.infoParams);
-        this.setModelSize(ps.h, ps.w);
-        //
-        this.addEventHandlers();
-        this.addDataHandlers() 
-        //
-        doc.scaleRange.dispatchEvent(new Event("change"));
-    }
-
     step() { 
         glo.time++;
         this.space.step()
@@ -115,6 +118,7 @@ export class Controller
             this.timeMode = TimeMode.Stop;
             glo.time = 0;
             this.view.draw();
+            this.view.clearTrace();
             this.view.showTime();
         });
 
@@ -258,6 +262,7 @@ export class Controller
             Object.assign(this.space, space);
             this.timeMode = TimeMode.Stop;
             glo.time = 0;
+            this.view.clearTrace();
             this.view.draw();
             this.view.showTime();    
         } else {
@@ -302,6 +307,7 @@ export class Controller
             const val = localStorage.getItem(key);
             if (val) {
                 this.setCurrentModelWithJson(val);
+
             } else {
                 alert("This scene is not in the repository.");
             }

@@ -85,7 +85,7 @@ export class View
         const ctx = this.ctx;
 
         ctx.beginPath();        
-        if (ro.visible) {
+        if (ro.isFlying) {
             // line
             ctx.lineWidth = 2;
             ctx.strokeStyle = "black";

@@ -15,20 +15,24 @@ export class Rocket extends Planet  {
             this.v = v;
         }
 
-        get visible() {
-            return this.startTime < glo.time;
+        get isFlying() {
+            return this.startTime < glo.time + 1;
         }
+
+
 
         start() {
             this.x = this.mother.x;
             this.y = this.mother.y;
             let motherV = Math.hypot(this.mother.vx, this.mother.vy);
-            if (motherV == 0) {
-                this.vx = this.v;
-                this.vy = 0;
-            } else {
+            if (motherV > 0) {
+                // модулі швидкостей ракети і планети складаються
                 this.vx = this.mother.vx + this.v * this.mother.vx / motherV;
                 this.vy = this.mother.vy + this.v * this.mother.vy / motherV;
+            } else {
+                // якщо планета стоїть, ракета летить горизонтально
+                this.vx = this.v;
+                this.vy = 0;
             }
         }
 
