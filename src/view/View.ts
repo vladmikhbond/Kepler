@@ -58,11 +58,15 @@ export class View
         ctx.lineWidth = p == this.space.selectedPlanet ? 2 : 1;
         ctx.strokeStyle = ctx.fillStyle = p.color;
 
+        // The scaling of the planet's radius is less than the scaling of space.
+        const r = p.r * (1.5**glo.SCALE)
+
         // If planet is hot its radius is vibrating 
         let dr =  p.hot * (-1)**(glo.time/5 |0)
 
+
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r + dr, 0, 2*Math.PI);
+        ctx.arc(p.x, p.y, r + dr, 0, 2*Math.PI);
         if (this.prettyMode == PrettyMode.Beauty) {
             ctx.fill();
         } 
@@ -87,15 +91,18 @@ export class View
         ctx.beginPath();        
         if (ro.isFlying) {
             // line
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2 * 1.5**glo.SCALE;
             ctx.strokeStyle = "black";
 
-            ctx.moveTo(ro.x, ro.y);
+            // Define the rocket size
             let v = Math.hypot(ro.vx, ro.vy);
             if (v == 0) v = 1;
+            // The scaling of the rocket's size is less than the scaling of space.
+            v /= 1.5**glo.SCALE;
             let x = ro.x + ro.vx / v * KVELO;
             let y = ro.y + ro.vy / v * KVELO;
-            
+
+            ctx.moveTo(ro.x, ro.y);
             ctx.lineTo(x, y);
             ctx.stroke();
 
