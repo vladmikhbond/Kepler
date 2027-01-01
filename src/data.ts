@@ -29,8 +29,8 @@ interface SpaceData {
         n: number;
         startTime: number;
         mother: number;
-        nebulaR?: number;
-        veloK?: number;
+        r?: number;
+        k?: number;
         distr?: string;
     }>;
 }
@@ -93,9 +93,8 @@ function serializeSpace(space: Space): string {
         n: nebula.n,
         startTime: nebula.startTime,
         mother: getPlanetIndex(nebula.mother),
-        nebulaR: nebula.nebulaR,
-        veloK: nebula.veloK,
-        distr: nebula.distr,
+        r: nebula.r,
+        k: nebula.k,
     }));
 
     return JSON.stringify({
@@ -150,8 +149,8 @@ function deserializeSpace(jsonStr: string): Space  | null {
         isFiniteNumber(nebula.n) &&
         isFiniteNumber(nebula.startTime) &&
         isValidIndex(nebula.mother, stateCount) &&
-        (nebula.nebulaR === undefined || isFiniteNumber(nebula.nebulaR)) &&
-        (nebula.veloK === undefined || isFiniteNumber(nebula.veloK)) &&
+        (nebula.r === undefined || isFiniteNumber(nebula.r)) &&
+        (nebula.k === undefined || isFiniteNumber(nebula.k)) &&
         (nebula.distr === undefined || typeof nebula.distr === "string"));
     if (!rocketsValid || !nebulasValid) {
         return null;
@@ -178,9 +177,8 @@ function deserializeSpace(jsonStr: string): Space  | null {
             data.n,
             planets[data.mother],
             data.startTime,
-            data.nebulaR,
-            data.veloK,
-            data.distr);
+            data.r,
+            data.k);
         nebula.space = space;
         return nebula;
     });

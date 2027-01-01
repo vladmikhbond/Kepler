@@ -240,7 +240,7 @@ export class Controller
                     const ps = getParams(doc.nebulaParams);
                     if (ps) {
                         this.space.addOrChangeNebula(
-                            new Nebula(ps.n, mother, ps.st, ps.nebulaR, ps.veloK, ps.distr));
+                            new Nebula(ps.n, mother, ps.st, ps.r, ps.k));
                     }
                 }
                 takeFocusOff();
